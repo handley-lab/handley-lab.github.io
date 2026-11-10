@@ -19,11 +19,22 @@ today = date.today()
 sections = [key for key in levels if key != 'coi']
 
 
+def roles(person):
+    """Roles that decide where a card goes. Co-I is not shown as a section, so a
+    Co-I who was once a student or postdoc here is listed under that role."""
+    return [l for l in person.levels if l.key != 'coi']
+
+
+def section(person):
+    r = roles(person)
+    return min(r).key if r else None
+
+
 def status(person):
-    if min(person.levels).start > today:
+    r = roles(person)
+    if not r or min(l.start for l in r) > today:
         return None
-    end = person.end()
-    return 'current' if end is None or end >= today else 'alumni'
+    return 'current' if any(l.end is None or l.end >= today for l in r) else 'alumni'
 
 
 def photo(person):
@@ -56,8 +67,8 @@ with tag('div', klass='group-filters', **{'aria-label': 'Filter group members'})
 for state in ['current', 'alumni']:
     for level in sections:
         members = [p for p in people
-                   if p.name not in ignore and status(p) == state and min(p.levels).key == level]
-        members.sort(key=lambda p: min(p.levels).start, reverse=True)
+                   if p.name not in ignore and status(p) == state and section(p) == level]
+        members.sort(key=lambda p: min(roles(p)).start, reverse=True)
         if not members:
             continue
         with tag('section', klass='group-section', **{'data-status': state, 'data-role': level}):
@@ -122,7 +133,7 @@ with open(html_file, 'w') as f:
 import random
 here = os.path.dirname(os.path.abspath(__file__))
 faces = [os.path.join('/assets/group/', p.image) for p in people
-         if p.name not in ignore and status(p) == 'current' and min(p.levels).key in sections
+         if p.name not in ignore and status(p) == 'current' and section(p) in sections
          and p.image and not p.image.startswith('http') and os.path.exists(os.path.join(here, p.image))]
 tiles = []
 rng = random.Random(0)
