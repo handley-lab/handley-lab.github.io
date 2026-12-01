@@ -7,15 +7,16 @@
   underneath), sized by their number of papers, in the arrangement set in the
   stylesheet (.tx-at-<key>), with a line joining areas in the same theme. Drag them around; click one to open it.
   Pages 1–10: title, description, the people who work on it as floating faces
-  (current above past, smaller), nine representative results — AI Cookbook
-  recipes where the chapter lists some (`recipes:`), cards further down the
-  page, then papers chosen so every current member who has published here is
-  linked from at least one (then past members), topped up with the papers the
-  chapter cites most — and
-  the group's software for it. Hovering a result lights up its people.
+  (current above past, smaller), then three hand-picked parts from the chapter
+  entry: `figures` (a bar of one to three figures from group papers, in
+  assets/images/science/) and `start_here` (three papers or pages a new student should read first,
+  each with a line on why); then "GPUs and AI at work": the chapter's AI
+  Cookbook recipes (`recipes:`) and its GPU result cards further down the
+  page; and the group's software for it. Hovering a tile lights up its people.
+  (`next`, ongoing work drafted from the summary, is not shown yet.)
   A chapter with `orbit:` instead shows every current member circling a central
-  label (the Ambient AI Lab, around The New Scientific Method); people not
-  involved in that page's results are dimmed until hovered.
+  label (the Ambient AI Lab, around The New Scientific Method), all at full
+  brightness.
   Every page is the height of the tallest. ‹ › buttons, the dots, arrow keys
   and swipes move between pages; /science/#chapter=<key> opens one directly.
 
@@ -57,8 +58,52 @@
         <p class="tx-lead">{{ c.about }}</p>
         <div class="tx-faces" aria-label="People"></div>
         <p class="tx-caption" aria-live="polite">Hover over a face to see who it is.</p>
-        <h3 class="tx-sub">Representative results</h3>
-        <ul class="tx-results"></ul>
+        <div class="tx-body">
+          {%- if c.figures -%}
+          {%- comment -%}
+            A bar of one to three figures, all the same height. Neighbouring figures
+            from the same paper share one <figure> and one caption line. --ar (the
+            summed width/height of a group, or of one image) sets each one's share.
+          {%- endcomment -%}
+          <div class="tx-bar">
+            {%- for f in c.figures -%}
+            {%- assign i = forloop.index0 -%}
+            {%- assign pi = i | minus: 1 -%}
+            {%- assign ni = i | plus: 1 -%}
+            {%- assign starts = true -%}
+            {%- if i > 0 and c.figures[pi].paper == f.paper -%}{%- assign starts = false -%}{%- endif -%}
+            {%- assign ends = true -%}
+            {%- if c.figures[ni] and c.figures[ni].paper == f.paper -%}{%- assign ends = false -%}{%- endif -%}
+            {%- assign ar = f.width | times: 1.0 | divided_by: f.height | round: 3 -%}
+            {%- if starts -%}
+              {%- assign sum = 0.0 -%}
+              {%- for g in c.figures offset: i -%}
+                {%- if g.paper != f.paper -%}{%- break -%}{%- endif -%}
+                {%- assign gar = g.width | times: 1.0 | divided_by: g.height -%}
+                {%- assign sum = sum | plus: gar -%}
+              {%- endfor -%}
+            <figure class="tx-figure" style="--ar: {{ sum | round: 3 }};">
+              <div class="tx-figure-imgs">
+            {%- endif -%}
+                <a class="tx-figure-img" style="--ar: {{ ar }};" href="https://arxiv.org/abs/{{ f.paper }}" target="_blank" rel="noopener noreferrer">
+                  <img src="{{ f.image | relative_url }}" width="{{ f.width }}" height="{{ f.height }}" alt="{{ f.caption | escape }}" title="{{ f.caption | escape }}" decoding="async">
+                </a>
+            {%- if ends -%}
+              </div>
+              {%- comment -%} The paper's title (filled in from papers.json), then its year and group authors; each image's full caption is its alt text and tooltip {%- endcomment -%}
+              <figcaption><a class="tx-fig-src" data-arxiv="{{ f.paper }}" href="https://arxiv.org/abs/{{ f.paper }}" target="_blank" rel="noopener noreferrer">arXiv:{{ f.paper }} ↗</a><span class="tx-fig-meta"></span></figcaption>
+            </figure>
+            {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {%- endif -%}
+          <div class="tx-start">
+            <h3 class="tx-sub">Start here</h3>
+            <ol class="tx-reading"></ol>
+          </div>
+        </div>
+        <h3 class="tx-sub tx-helped-head">GPUs and AI at work</h3>
+        <ul class="tx-helped"></ul>
         <div class="tx-foot">
           <ul class="tx-software" aria-label="Software"></ul>
           <a class="tx-more" href="{{ '/papers/' | relative_url }}#theme={{ c.theme }}">More in the papers map →</a>
@@ -114,7 +159,6 @@
   var index = 0;
 
   var MAIN = ['PI', 'Postdoc', 'PhD student', 'Part III student', 'Summer student'];
-  var RESULTS = 9;
   var GREEK = {alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Lambda: 'Λ', lambda: 'λ', mu: 'μ', nu: 'ν', sigma: 'σ', tau: 'τ', omega: 'ω', Omega: 'Ω', sim: '~', times: '×'};
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
   // Paper titles carry arXiv LaTeX such as $\beta$-flows; show them as plain text
@@ -351,14 +395,14 @@
         // Everyone in the group now, circling a central label: an inner and an outer ring
         var everyone = Object.keys(main).map(function (n) { return main[n]; }).filter(function (m) { return m.current; })
           // no "just started" here: the orbit is simply everyone in the group now
-          .map(function (m) { return people[m.name] || Object.assign({}, m, {paper: null, quiet: true, dim: true}); })
+          .map(function (m) { return people[m.name] || Object.assign({}, m, {paper: null, quiet: true}); })
           .sort(function (a, b) { return surname(a.name).localeCompare(surname(b.name)); });
         var inner = Math.round(everyone.length * 0.38);
         var spots = everyone.map(function (m, i) {
           var ring = i < inner ? 0 : 1, k = ring ? i - inner : i, n = ring ? everyone.length - inner : inner;
           var a = (k / n) * 2 * Math.PI + (ring ? 0.2 : -0.35);
           var rx = ring ? 46 : 30, ry = ring ? 44 : 33;
-          return face(m, i).replace('class="tx-face"', 'class="tx-face' + (m.dim ? ' is-dim' : '') + '"').replace(' style="--i:', ' style="left:' + (50 + rx * Math.cos(a)).toFixed(1) + '%;top:' + (50 + ry * Math.sin(a)).toFixed(1) + '%;--i:');
+          return face(m, i).replace(' style="--i:', ' style="left:' + (50 + rx * Math.cos(a)).toFixed(1) + '%;top:' + (50 + ry * Math.sin(a)).toFixed(1) + '%;--i:');
         });
         faces.classList.add('tx-orbit');
         faces.innerHTML = '<a class="tx-orbit-core" href="' + esc(ch.orbit_url || '#') + '">' + esc(ch.orbit) + '</a>' + spots.join('');
@@ -368,80 +412,43 @@
         faces.setAttribute('aria-label', list.length + ' people');
       }
 
-      // Results: this chapter's cards further down the page (GPU first, up to
-      // three), then the papers the chapter cites most
-      var cards = cfg.cards.filter(function (c) { return !ch.hide_cards && (ch.cards || []).indexOf(c.theme) >= 0; })
-        .sort(function (a, b) { return (a.area === 'GPUs for Science' ? 0 : 1) - (b.area === 'GPUs for Science' ? 0 : 1); })
-        .slice(0, Math.max(0, Math.min(3, RESULTS - recipes.length)));
-      // Papers: chosen so the results together link to every current member who
-      // has published here (then past members), topped up with the papers the
-      // chapter cites most. Ties go to papers the summary cites, then citations.
-      var shown = cards.map(function (c) { return (c.link || '').split('/abs/')[1]; });
-      var covered = {};
-      recipes.forEach(function (r) { r.names.forEach(function (n) { covered[n] = true; }); });
-      cards.forEach(function (c) { (c.people || '').split(',').forEach(function (n) { covered[n.trim()] = true; }); });
-      var rep = ch.representative || [];
-      var pool = (ch.papers || []).filter(function (id) { return byId[id] && shown.indexOf(id) < 0; });
-      var authors = function (id) { return byId[id].group.map(function (g) { return g.name; }).filter(function (n) { return main[n]; }); };
-      var room = Math.max(0, RESULTS - recipes.length - cards.length);
-      var picks = [];
-      var take = function (wanted) {
-        while (picks.length < room) {
-          var best = null, bestKey = null;
-          pool.forEach(function (id) {
-            if (picks.indexOf(id) >= 0) return;
-            var gain = authors(id).filter(function (n) { return !covered[n] && wanted(n); }).length;
-            if (!gain) return;
-            var r = rep.indexOf(id);
-            var key = [gain, r < 0 ? -99 : -r, +byId[id].citations || 0];
-            if (!bestKey || key[0] > bestKey[0] || (key[0] === bestKey[0] && (key[1] > bestKey[1] || (key[1] === bestKey[1] && key[2] > bestKey[2])))) { best = id; bestKey = key; }
-          });
-          if (!best) return;
-          picks.push(best);
-          authors(best).forEach(function (n) { covered[n] = true; });
-        }
-      };
-      take(function (n) { return main[n].current; });
-      take(function () { return true; });
-      // Top up with the papers whose authors are least represented so far, so no
-      // one person fills the remaining slots (ties: papers the summary cites most)
-      var seen = {};
-      Object.keys(covered).forEach(function (n) { seen[n] = 1; });
-      picks.forEach(function (id) { authors(id).forEach(function (n) { seen[n] = (seen[n] || 0) + 1; }); });
-      while (picks.length < room) {
-        var best = null, bestScore = -1;
-        rep.concat(pool).forEach(function (id) {
-          if (!byId[id] || shown.indexOf(id) >= 0 || picks.indexOf(id) >= 0) return;
-          var score = authors(id).reduce(function (t, n) { return t + 1 / (1 + (seen[n] || 0)); }, 0);
-          if (score > bestScore + 1e-9) { best = id; bestScore = score; }
-        });
-        if (!best) break;
-        picks.push(best);
-        authors(best).forEach(function (n) { seen[n] = (seen[n] || 0) + 1; });
-      }
-      picks = picks.map(function (id) { return byId[id]; });
+      // Start here: three papers (or pages) a new student should read first
+      page.querySelector('.tx-reading').innerHTML = (ch.start_here || []).map(function (s) {
+        var p = s.arxiv && byId[s.arxiv];
+        var who = p ? p.group.filter(function (g) { return main[g.name]; }).map(function (g) { return g.name; }) : [];
+        var href = s.arxiv ? 'https://arxiv.org/abs/' + s.arxiv : s.url;
+        var ext = s.arxiv ? ' target="_blank" rel="noopener noreferrer"' : '';
+        var title = p ? plain(p.title) : (s.title || s.arxiv);
+        var kind = s.arxiv ? 'Paper' + (p ? ' · ' + p.date.slice(0, 4) : '') + ' ↗' : 'On this site →';
+        return '<li><a class="tx-result tx-result--read" href="' + esc(href) + '"' + ext + ' data-people="' + esc(who.join('|')) + '">' +
+          '<span class="tx-kind">' + esc(kind) + '</span>' +
+          '<strong>' + esc(title) + '</strong>' +
+          '<span class="tx-why">' + esc(s.why || '') + '</span></a></li>';
+      }).join('');
+      page.querySelectorAll('.tx-fig-src').forEach(function (src) {
+        var p = byId[src.dataset.arxiv];
+        if (!p) return;
+        src.textContent = plain(p.title) + ' ↗';
+        var who = p.group.filter(function (g) { return main[g.name]; }).map(function (g) { return g.name; });
+        src.nextElementSibling.textContent = [p.date.slice(0, 4)].concat(who.slice(0, 3)).join(' · ') + (who.length > 3 ? ' et al.' : '');
+      });
 
-      var recipeTiles = recipes.map(function (r) {
+      // GPUs and AI at work: AI Cookbook recipes, then this chapter's GPU result cards
+      var gpu = cfg.cards.filter(function (c) { return !ch.hide_cards && c.area === 'GPUs for Science' && (ch.cards || []).indexOf(c.theme) >= 0; });
+      var helped = recipes.map(function (r) {
         return '<li><a class="tx-result tx-result--recipe" href="' + esc(r.url) + '" data-people="' + esc(r.names.join('|')) + '">' +
           '<span class="tx-kind">AI Cookbook recipe →</span>' +
           '<strong>' + esc(r.title) + '</strong>' +
           '<span class="tx-meta">' + esc(r.names.join(', ') || r.category || '') + '</span></a></li>';
-      });
-      var tiles = recipeTiles.concat(cards.map(function (c) {
-        var where = c.area === 'GPUs for Science' ? 'GPU result' : (c.area === 'Methodology' ? 'Method' : 'CPU result');
+      }).concat(gpu.map(function (c) {
         var names = (c.people || '').split(',').map(function (n) { return n.trim(); }).filter(Boolean);
         return '<li><a class="tx-result tx-result--card" href="#' + c.id + '" data-people="' + esc(names.join('|')) + '">' +
-          '<span class="tx-kind">' + where + ' · on this page ↓</span>' +
+          '<span class="tx-kind">GPU result · on this page ↓</span>' +
           '<strong>' + esc(c.title) + '</strong>' +
           '<span class="tx-meta">' + esc(c.claims || c.people || '') + '</span></a></li>';
-      })).concat(picks.map(function (p) {
-        var who = p.group.filter(function (g) { return main[g.name]; }).map(function (g) { return g.name; });
-        return '<li><a class="tx-result tx-result--paper" href="https://arxiv.org/abs/' + esc(p.arxiv) + '" target="_blank" rel="noopener noreferrer" data-people="' + esc(who.join('|')) + '">' +
-          '<span class="tx-kind">Paper · ' + esc(p.date.slice(0, 4)) + ' ↗</span>' +
-          '<strong>' + esc(plain(p.title)) + '</strong>' +
-          '<span class="tx-meta">' + esc(who.join(', ')) + '</span></a></li>';
-      }));
-      page.querySelector('.tx-results').innerHTML = tiles.slice(0, RESULTS).join('');
+      })).slice(0, 3);
+      page.querySelector('.tx-helped').innerHTML = helped.join('');
+      if (!helped.length) { page.querySelector('.tx-helped').remove(); page.querySelector('.tx-helped-head').remove(); }
 
       page.querySelector('.tx-software').innerHTML = cfg.software.filter(function (s) { return (ch.software || []).indexOf(s.name) >= 0; })
         .map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(s.about) + '">' + esc(s.name) + '</a></li>'; }).join('');
