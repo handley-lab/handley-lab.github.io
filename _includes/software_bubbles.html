@@ -1,0 +1,36 @@
+{%- comment -%}
+  Floating bubbles for /science/ "Scientific Software", from _data/software.yml.
+  Each bubble takes its topic colour (tokens from _data/research_areas.yml);
+  hovering or focusing one shows its one-line description underneath.
+  Motion is switched off under prefers-reduced-motion.
+{%- endcomment -%}
+{%- assign areas = site.data.research_areas.fields | unshift: site.data.research_areas.centre -%}
+{%- assign used = site.data.software | map: "topic" | uniq -%}
+<div class="software-cloud" role="list">
+  {%- for pkg in site.data.software -%}
+    <a class="software-bubble" role="listitem" href="{{ pkg.url }}" target="_blank" rel="noopener noreferrer"
+       style="--c: var(--topic-{{ pkg.topic }}); --m: var(--topic-{{ pkg.topic }}-mark); --i: {{ forloop.index0 }};"
+       title="{{ pkg.about }}" data-about="{{ pkg.about }}">{{ pkg.name }}</a>
+  {%- endfor -%}
+</div>
+<p class="software-caption" aria-live="polite">Hover over a package to see what it does.</p>
+<ul class="software-legend">
+  {%- for a in areas -%}
+    {%- if used contains a.key -%}
+      <li style="--m: var(--topic-{{ a.key }}-mark);">{{ a.label }}</li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+<script>
+(function () {
+  var cap = document.querySelector('.software-caption');
+  if (!cap) return;
+  var idle = cap.textContent;
+  document.querySelectorAll('.software-bubble').forEach(function (b) {
+    var show = function () { cap.textContent = b.textContent + ' — ' + b.dataset.about; };
+    var hide = function () { cap.textContent = idle; };
+    b.addEventListener('mouseenter', show); b.addEventListener('focus', show);
+    b.addEventListener('mouseleave', hide); b.addEventListener('blur', hide);
+  });
+})();
+</script>

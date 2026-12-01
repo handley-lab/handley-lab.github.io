@@ -4,9 +4,9 @@ title: "Reproducing PyWavelets in JAX to machine precision"
 category: "Rapid Development"
 timebox: "4.7 hours active computation"
 status: "Complete"
-summary: "JAX-native wavelet transform library reproducing PyWavelets to atol=1e-14 across 1,177 tests, built in a single AI-assisted Claude Code session under adversarial external review (65 reviews, 60% rejected before merge)."
+summary: "JAX-native wavelet transform library reproducing PyWavelets to atol=1e-14 across 1,177 tests, developed on 14–16 April 2026 with external LLM review."
 outcome: "Production-quality library with PyPI release, 1,177 parametrised tests, 100% coverage, and floating-point parity with the C reference implementation."
-evidence: "Complete session JSONL (4,221 entries, 95 prompts); 65 external LLM reviews (60% rejection rate); test suite verifying numerical parity to atol=1e-14; published at github.com/handley-lab/jaxwavelets."
+evidence: "Complete session JSONL (4,221 entries, 95 prompts); 65 external LLM review calls (39 FIXES REQUIRED, 26 APPROVED); test suite verifying numerical parity to atol=1e-14; published at github.com/handley-lab/jaxwavelets."
 demo_url:
 repo_url: "https://github.com/handley-lab/jaxwavelets"
 author: "Will Handley, Institute of Astronomy, University of Cambridge"
@@ -15,7 +15,7 @@ date: 2026-04-16
 
 ## Abstract
 
-[PyWavelets](https://pywavelets.readthedocs.io/) encodes two decades of hard-won numerical decisions: boundary conventions, filter alignments, and floating-point behaviours discovered through real scientific use. I wanted that *embodied intelligence* inside [JAX](https://github.com/google/jax), without losing numerical fidelity. In one AI-assisted [Claude Code](https://www.anthropic.com/claude-code) session, the agent produced [jaxwavelets](https://github.com/handley-lab/jaxwavelets) — a JAX-native implementation matching PyWavelets to `atol=1e-14` across 1,177 tests. I wrote no code, but made the scientific decisions: tolerances, API design, GPU arithmetic choices, scope, and review strategy. This case study argues that AI coding agents can produce credible scientific software when the task is **reference-guided translation**, the **oracle is mature**, and **review is adversarial**: 65 external LLM reviews rejected 60% of submissions before merge.
+[PyWavelets](https://pywavelets.readthedocs.io/) encodes two decades of hard-won numerical decisions: boundary conventions, filter alignments, and floating-point behaviours discovered through real scientific use. I wanted that *embodied intelligence* inside [JAX](https://github.com/google/jax), without losing numerical fidelity. In one AI-assisted [Claude Code](https://www.anthropic.com/claude-code) session, the agent produced [jaxwavelets](https://github.com/handley-lab/jaxwavelets) — a JAX-native implementation matching PyWavelets to `atol=1e-14` across 1,177 tests. I wrote no code, but made the scientific decisions: tolerances, API design, GPU arithmetic choices, scope, and review strategy. This case study argues that AI coding agents can produce credible scientific software when the task is **reference-guided translation**, the **oracle is mature**, and **review is adversarial**: of 65 external LLM review calls, 39 returned FIXES REQUIRED.
 
 ## 1. Embodied Intelligence
 
@@ -42,7 +42,7 @@ The test suite is 1,177 parametrised cases comparing every function against PyWa
 
 ### 2.2 Adversarial Iterative Review
 
-The session used **65 external LLM reviews** (GPT-5.4 via [`mcp__llm__review`](https://github.com/handley-lab/mcp-handley-lab)). Of these, **39 returned "FIXES REQUIRED" and 26 returned "APPROVED"** — a 60% rejection rate that reflects genuinely adversarial review, not rubber-stamping.
+The session used **65 external LLM reviews** (GPT-5.4 via [`mcp__llm__review`](https://github.com/handley-lab/mcp-handley-lab)). Of these, **39 returned "FIXES REQUIRED" and 26 returned "APPROVED"** — verdicts that reflect genuinely adversarial review, not rubber-stamping.
 
 Reviews operated at multiple levels:
 

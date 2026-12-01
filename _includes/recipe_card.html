@@ -40,7 +40,7 @@
   {%- assign in_dev = false -%}
   {%- if recipe.status and recipe.status != "Complete" -%}{%- assign in_dev = true -%}{%- endif -%}
   {%- assign tag = recipe.category | default: "Other" -%}
-  <article class="feature-card recipe-card{% if in_dev %} recipe-card--dev{% endif %}"
+  <article class="feature-card recipe-card{% if in_dev %} recipe-card--dev{% endif %}" id="{{ recipe.id }}"
            data-tag="{{ tag | slugify }}"
            data-state="{% if in_dev %}dev{% else %}ready{% endif %}">
     <div class="recipe-card-top">
@@ -64,8 +64,8 @@
       {%- endif -%}
       {%- if recipe.proposer -%}
         <div><dt>Chef</dt><dd>
-          {%- comment -%} Names link to their card on /group/; lowercase notes ("workshop discussion") stay plain {%- endcomment -%}
-          {%- assign parts = recipe.proposer | split: "/" -%}
+          {%- comment -%} Names (split on "/", "," or " and ") link to their card on /group/; lowercase notes ("workshop discussion") stay plain {%- endcomment -%}
+          {%- assign parts = recipe.proposer | replace: " and ", "/" | replace: ",", "/" | split: "/" -%}
           {%- for part in parts -%}
             {%- assign n = part | strip -%}
             {%- assign first = n | slice: 0 -%}
@@ -75,7 +75,7 @@
             {%- else -%}
               {{ n }}
             {%- endif -%}
-            {%- unless forloop.last %} / {% endunless -%}
+            {%- unless forloop.last %}, {% endunless -%}
           {%- endfor -%}
         </dd></div>
       {%- endif -%}
@@ -129,6 +129,9 @@
       {%- endif -%}
       {%- if recipe.repo_url -%}
         <a href="{{ recipe.repo_url }}" target="_blank" rel="noopener noreferrer">Repository</a>
+      {%- endif -%}
+      {%- if recipe.first_recorded -%}
+        <span class="recipe-date" title="Earliest recorded use of this workflow">First recorded {% include recipe_date.html value=recipe.first_recorded %}</span>
       {%- endif -%}
     </div>
   </article>

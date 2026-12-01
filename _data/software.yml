@@ -1,0 +1,114 @@
+# Scientific software shown as floating bubbles on /science/.
+#
+#   name    package name as written
+#   url     paper (preferred) or repository
+#   about   one line, shown on hover/focus
+#   topic   a key from _data/research_areas.yml (methods, cosmo, 21cm,
+#           astro, other) — sets the bubble colour
+#
+# Order is the display order; mix topics so colours spread out.
+
+- name: PolyChord
+  url: https://arxiv.org/abs/1506.00171
+  about: Slice-sampling nested sampler for high-dimensional evidences
+  topic: methods
+
+- name: anesthetic
+  url: https://arxiv.org/abs/1905.04768
+  about: Post-processing and plotting for nested sampling and MCMC
+  topic: methods
+
+- name: unimpeded
+  url: https://arxiv.org/abs/2511.05470
+  about: Public database of nested-sampling runs for cosmology
+  topic: cosmo
+
+- name: GLOBALEMU
+  url: https://arxiv.org/abs/2104.04336
+  about: Neural-network emulator for the global 21-cm signal
+  topic: 21cm
+
+- name: BlackJAX nested sampling
+  url: https://arxiv.org/abs/2601.23252
+  about: Vectorised nested slice sampling on GPUs
+  topic: methods
+
+- name: JAX-SNANA
+  url: https://arxiv.org/abs/2610.19000
+  about: GPU supernova light-curve simulation and fitting
+  topic: cosmo
+
+- name: margarine
+  url: https://arxiv.org/abs/2205.12841
+  about: Marginal posteriors with normalising flows and KDEs
+  topic: methods
+
+- name: maxsmooth
+  url: https://arxiv.org/abs/2007.14970
+  about: Derivative-constrained smooth fits for foreground modelling
+  topic: 21cm
+
+- name: modax
+  url: https://arxiv.org/abs/2609.35661
+  about: Batched GPU ODE solvers behind DISCO-EB
+  topic: cosmo
+
+- name: PolySwyft
+  url: https://arxiv.org/abs/2512.08316
+  about: Sequential simulation-based nested sampling
+  topic: methods
+
+- name: jaxsgp4
+  url: https://arxiv.org/abs/2603.27830
+  about: GPU orbit propagation for satellite mega-constellations
+  topic: astro
+
+- name: fgivenx
+  url: https://arxiv.org/abs/1908.01711
+  about: Plotting posteriors of functions
+  topic: methods
+
+- name: JAX-bandflux
+  url: https://arxiv.org/abs/2504.08081
+  about: Differentiable SALT3 supernova photometry on GPU
+  topic: cosmo
+
+- name: lsbi
+  url: https://github.com/handley-lab/lsbi
+  about: Linear simulation-based inference
+  topic: methods
+
+- name: flexknot
+  url: https://github.com/AdamOrmondroyd/flexknot
+  about: Free-form reconstructions of functions such as w(a)
+  topic: cosmo
+
+- name: nestcheck
+  url: https://arxiv.org/abs/1804.06406
+  about: Error analysis and diagnostics for nested sampling
+  topic: methods
+
+- name: oscode
+  url: https://arxiv.org/abs/1906.01421
+  about: Fast solver for highly oscillatory ODEs
+  topic: cosmo
+
+- name: SuperNest
+  url: https://arxiv.org/abs/2212.01760
+  about: Faster nested sampling via posterior repartitioning
+  topic: methods
+
+- name: AEONS
+  url: https://arxiv.org/abs/2312.00294
+  about: Predicts when a nested-sampling run will finish
+  topic: methods
+
+- name: CosmoChord
+  url: https://github.com/williamjameshandley/CosmoChord
+  about: PolyChord inside CosmoMC, used for Planck inflation analyses
+  topic: cosmo
+
+- name: jaxwavelets
+  url: https://github.com/handley-lab/jaxwavelets
+  about: PyWavelets in JAX to machine precision
+  topic: methods

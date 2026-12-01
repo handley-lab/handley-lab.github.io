@@ -8,8 +8,9 @@ A growing collection of recipes for doing science with AI assistance. Each recip
 
 The recipes here are practical, not promotional. We are interested in *what becomes newly possible* — new ways to think, debate, draft, and verify — not in efficiency boasts. If a recipe has a "Read full recipe" link, that's the deeper write-up; if it doesn't, the card is the recipe.
 
-{% assign finished = site.data.recipes | where: "status", "Complete" %}
-{% assign developing = site.data.recipes | where_exp: "r", "r.status != 'Complete'" %}
+{% assign by_date = site.data.recipes | sort: "first_recorded", "first" | reverse %}
+{% assign finished = by_date | where: "status", "Complete" %}
+{% assign developing = by_date | where_exp: "r", "r.status != 'Complete'" %}
 
   <div class="cookbook-main">
     <p class="cookbook-count" aria-live="polite"></p>

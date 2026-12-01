@@ -6,8 +6,9 @@ layout: base
   (stacked above the panel when the margin is too narrow).
   The filter buttons are wired up by the script in cookbook.md.
 {%- endcomment -%}
-{% assign finished = site.data.recipes | where: "status", "Complete" %}
-{% assign developing = site.data.recipes | where_exp: "r", "r.status != 'Complete'" %}
+{% assign by_date = site.data.recipes | sort: "first_recorded", "first" | reverse %}
+{% assign finished = by_date | where: "status", "Complete" %}
+{% assign developing = by_date | where_exp: "r", "r.status != 'Complete'" %}
 {% assign tags = site.data.recipes | map: "category" | uniq | sort %}
 <div class="cookbook-page">
 <div class="cookbook-rail">

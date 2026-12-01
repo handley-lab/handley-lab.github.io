@@ -2,8 +2,11 @@
 # script/people.py merges this with group.yaml into assets/papers/people.json.
 #
 #   themes: paper-map theme keys this person works in now, even before they
-#           have a paper there (methods, cosmo, 21cm, astro, other)
+#           have a paper there (methods, cosmo, 21cm = cosmic dawn & galaxies,
+#           astro = gravitational waves & exoplanets, other)
 #   tags:   two or three short labels for their current work
+#   chapters: optional; keys from _data/summary_chapters.yml, placing someone
+#           who has no papers yet on the right page of the /science/ carousel
 #
 # Students and postdocs were updated from the member write-ups in
 # handley-lab-summary (2026-11); Co-Is were first drafted from recent papers.
@@ -22,7 +25,7 @@ Matt Grayling:
   themes: [cosmo, methods]
   tags: [Type Ia supernovae, Simulation-based inference, jax-SNANA]
 Chris Lovell:
-  themes: [astro, methods]
+  themes: [21cm, methods]
   tags: [Galaxy formation, Synthetic observations, ML emulators]
 
 # PhD students
@@ -59,23 +62,51 @@ Lawrence Berry:
 Farah Wallauer:
   themes: [astro, methods]
   tags: [Fibre allocation in JAX, Overlapping gravitational waves]
+  chapters: [gw]
 Selma Vangstein:
   themes: [other, cosmo]
   tags: [Poincaré gauge theory, Boltzmann solvers]
+  chapters: [gravity]
 
 # Part III students
 Jaiman Lad:
   themes: [cosmo, methods]
   tags: [Quasar time delays, GPU inference]
+  chapters: [supernovae]
 Jesús Girones Fraile:
   themes: [cosmo, astro]
   tags: [Lensed supernovae, Time delays]
+  chapters: [supernovae]
 David Parodi:
   themes: [cosmo]
   tags: [Cosmological tensions]
+  chapters: [tensions]
 Manaal Khan:
   themes: [astro, cosmo]
   tags: [Subthreshold sirens, Gravitational-wave cosmology]
+  chapters: [gw]
+Alex Drane:
+  themes: [cosmo]
+  tags: [Quasar time delays, Gaussian-process kernels]
+  chapters: [supernovae]
+Rose Luo:
+  themes: [21cm]
+  tags: [Galaxy SED fitting, Synference]
+  chapters: [galaxies]
+
+# Summer students (2026). Themes from group-meeting records; please confirm.
+Logan Crawford:
+  themes: [astro]
+  tags: [Dark sirens, GRB shadow sirens]
+  chapters: [gw]
+Sienna Folkes-Miller:
+  themes: [astro]
+  tags: [Dark sirens, GRB shadow sirens]
+  chapters: [gw]
+Ayush Singh:
+  themes: [astro]
+  tags: [Dark sirens, GRB shadow sirens]
+  chapters: [gw]
 
 # Co-investigators
 Harry Bevins:

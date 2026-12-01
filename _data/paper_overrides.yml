@@ -123,7 +123,8 @@ include:
 # arXiv IDs to hide: false name matches, or papers the group doesn't count as its own.
 exclude: []
 
-# Fix a paper's theme. Keys: methods, cosmo, 21cm, astro, other.
+# Fix a paper's theme. Keys: methods, cosmo, 21cm (cosmic dawn & galaxies, incl. 21-cm),
+# astro (gravitational waves & exoplanets, incl. transients and time series), other.
 theme:
   # Most of these follow the chapters of handley-lab-summary (2026-11).
   "1612.02288": cosmo  # The Runge-Kutta-Wentzel-Kramers-Brillouin Method
@@ -152,7 +153,7 @@ theme:
   "2404.16428": methods  # Costless correction of chain based nested sampling parameter estimatio
   "2407.15478": cosmo  # Calibrating Bayesian Tension Statistics using Neural Ratio Estimation
   "2504.12374": methods  # Resonances in reflective Hamiltonian Monte Carlo
-  "2507.20190": astro  # Interpreting nebular emission lines in the high-redshift Universe
+  "2507.20190": 21cm  # Interpreting nebular emission lines in the high-redshift Universe
   "2508.09070": cosmo  # Study of the Connected Four-Point Correlation Function of Galaxies fro
   "2509.03360": methods  # The Early Career Workshop of GR-Amaldi 2025
   "2509.13307": cosmo  # High-Dimensional Bayesian Model Comparison in Cosmology with GPU-accel
@@ -161,29 +162,29 @@ theme:
   "2511.04661": cosmo  # unimpeded: A Public Grid of Nested Sampling Chains for Cosmological Mo
   "2511.05470": cosmo  # $\texttt{unimpeded}$: A Public Nested Sampling Database for Bayesian C
   "2511.11548": other  # $CPT$-Symmetric Kähler-Dirac Fermions
-  "2511.11943": astro  # Euclid Quick Data Release (Q1): Identification of massive galaxy candi
-  "2511.11982": astro  # First Light And Reionisation Epoch Simulations (FLARES) XX: Comparing 
+  "2511.11943": 21cm  # Euclid Quick Data Release (Q1): Identification of massive galaxy candi
+  "2511.11982": 21cm  # First Light And Reionisation Epoch Simulations (FLARES) XX: Comparing 
   "2511.15196": other  # Particle Monte Carlo methods for Lattice Field Theory
   "2512.01929": astro  # Nested Sampling for ARIMA Model Selection in Astronomical Time-Series 
   "2512.06319": cosmo  # A Fully Photometric Approach to Type Ia Supernova Cosmology in the LSS
   "2512.08522": 21cm  # Measuring the diffuse Galactic synchrotron spectral index and curvatur
   "2512.20132": cosmo  # Parity-odd Four-Point Correlation Function from DESI Data Release 1 Lu
-  "2601.06258": astro  # Cosmological back-reaction of baryons on dark matter in the CAMELS sim
+  "2601.06258": 21cm  # Cosmological back-reaction of baryons on dark matter in the CAMELS sim
   "2601.14235": methods  # Opportunities in AI/ML for the Rubin LSST Dark Energy Science Collabor
   "2602.11264": cosmo  # Time delays and stationarity in quasar light curves
   "2602.22307": cosmo  # Global structure of the time delay likelihood
   "2603.11165": cosmo  # FlowSN: Neural Simulation-Based Inference under Realistic Selection Ef
-  "2604.17981": astro  # Efficiently emulating distribution functions in gigaparsec volumes for
-  "2605.27370": astro  # First Light and Reionization Epoch Simulations (FLARES) XXII: UV-dust 
+  "2604.17981": 21cm  # Efficiently emulating distribution functions in gigaparsec volumes for
+  "2605.27370": 21cm  # First Light and Reionization Epoch Simulations (FLARES) XXII: UV-dust 
   "2606.01547": cosmo  # JAXtronomy: A JAX port of lenstronomy
-  "2606.10038": astro  # Learning the Universe with the 2nd Generation of CAMELS: Varying 35 pa
+  "2606.10038": 21cm  # Learning the Universe with the 2nd Generation of CAMELS: Varying 35 pa
   "2606.21334": 21cm  # All-sky modeling of Galactic emission at radio and microwave frequenci
   "2606.27110": 21cm  # Probing Anomalous Microwave Emission with the Square Kilometre Array
   "2606.30504": astro  # Rapid Hubble constant inference from GW170817 using GPU-accelerated ne
   "2606.30785": other  # Numerical polology: towards next-generation model-building for cosmolo
   "2607.28725": cosmo  # A Simulation Based Inference Approach to Modelling of Type Ia Supernov
   "2608.31161": methods  # Agentic research is oxymoronic
-  "2609.24588": astro  # LATED: Ly$α$-anchored photometric selection of candidate metal-free an
+  "2609.24588": 21cm  # LATED: Ly$α$-anchored photometric selection of candidate metal-free an
   "2609.29413": other  # Neural Transport Nested Sampling
   "2609.35661": cosmo  # Accelerating massive ensembles of ordinary differential equations
   "2610.19000": cosmo  # jax-SNANA: A GPU-accelerated Supernova Framework for the SBI Era

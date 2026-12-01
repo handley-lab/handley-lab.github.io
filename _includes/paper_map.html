@@ -236,7 +236,7 @@
 
   // people.json is optional: without it the map works, just with no people panel
   Promise.all([
-    fetch("{{ '/assets/papers/papers.json' | relative_url }}").then((r) => r.json()),
+    fetch("{{ '/assets/papers/papers.json' | relative_url }}?v={{ site.time | date: '%s' }}").then((r) => r.json()),
     fetch("{{ '/assets/papers/people.json' | relative_url }}").then((r) => r.json()).catch(() => null),
   ])
     .then(([data, people]) => init(data, people))

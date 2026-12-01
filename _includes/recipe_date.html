@@ -1,0 +1,6 @@
+{%- comment -%}
+  Formats a recipe's first_recorded value ("YYYY-MM" or "YYYY-MM-DD")
+  as month and year, e.g. "Nov 2025".  Usage: {% include recipe_date.html value=x %}
+{%- endcomment -%}
+{%- assign v = include.value | append: "" -%}
+{%- if v.size == 7 -%}{{ v | append: "-01" | date: "%b %Y" }}{%- elsif v.size == 10 -%}{{ v | date: "%b %Y" }}{%- else -%}{{ v }}{%- endif -%}

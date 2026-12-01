@@ -12,7 +12,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Oliver Hahn",
@@ -26,7 +27,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Suhail Dhawan",
@@ -45,7 +47,8 @@
    "tags": [
     "Type Ia supernovae",
     "Dark energy"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "James Alvey",
@@ -65,7 +68,8 @@
    "tags": [
     "Gravitational-wave inference",
     "Simulation-based inference"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Gábor Csányi",
@@ -79,7 +83,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Chris Lester",
@@ -99,12 +104,13 @@
    "tags": [
     "Parity violation",
     "Unsupervised searches"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Harry Bevins",
    "image": "/assets/group/images/harry_bevins.jpg",
-   "card": false,
+   "card": true,
    "roles": [
     {
      "role": "Co-I",
@@ -125,12 +131,13 @@
     "21-cm global signal",
     "Neural emulators",
     "Anomaly detection"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Will Barker",
    "image": "/assets/group/images/will_barker.jpg",
-   "card": false,
+   "card": true,
    "roles": [
     {
      "role": "Co-I",
@@ -150,7 +157,8 @@
    "tags": [
     "Gauge theories of gravity",
     "Torsion cosmology"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Mark Ashdown",
@@ -168,7 +176,8 @@
    ],
    "tags": [
     "Global sky models"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "David Stefanyszyn",
@@ -182,7 +191,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Will Handley",
@@ -216,7 +226,8 @@
     "Nested sampling",
     "Cosmological tensions",
     "AI for science"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Keith Grainge",
@@ -230,7 +241,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Malak Olamaie",
@@ -244,7 +256,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Jose Alberto Vazquez",
@@ -258,7 +271,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Anastasia Fialkov",
@@ -277,7 +291,8 @@
    "tags": [
     "21-cm cosmology",
     "First stars"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Nima Razavi-Ghods",
@@ -296,7 +311,8 @@
    "tags": [
     "Radiometer calibration",
     "REACH"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Eloy de Lera Acedo",
@@ -315,7 +331,8 @@
    "tags": [
     "REACH",
     "Radio instrumentation"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Mike Hobson",
@@ -334,7 +351,8 @@
    "tags": [
     "Dynamical dark energy",
     "Model comparison"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Anthony Lasenby",
@@ -353,7 +371,8 @@
    "tags": [
     "Dynamical dark energy",
     "Gauge theory gravity"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Natalie Hogg",
@@ -374,7 +393,8 @@
     "Strong lensing",
     "Line-of-sight shear",
     "AI ethics in science"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Matt Grayling",
@@ -395,7 +415,8 @@
     "Type Ia supernovae",
     "Simulation-based inference",
     "jax-SNANA"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Melis Irfan",
@@ -409,7 +430,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Chris Lovell",
@@ -423,14 +445,15 @@
     }
    ],
    "themes": [
-    "astro",
+    "21cm",
     "methods"
    ],
    "tags": [
     "Galaxy formation",
     "Synthetic observations",
     "ML emulators"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Jiamin Hou",
@@ -444,7 +467,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "George Carter",
@@ -463,7 +487,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Thomas Gessey-Jones",
@@ -487,7 +512,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "David Yallup",
@@ -501,7 +527,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Kamran Javid",
@@ -520,7 +547,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Farah Wallauer",
@@ -545,6 +573,9 @@
    "tags": [
     "Fibre allocation in JAX",
     "Overlapping gravitational waves"
+   ],
+   "chapters": [
+    "gw"
    ]
   },
   {
@@ -565,6 +596,9 @@
    "tags": [
     "Poincaré gauge theory",
     "Boltzmann solvers"
+   ],
+   "chapters": [
+    "gravity"
    ]
   },
   {
@@ -595,7 +629,8 @@
    "tags": [
     "Parity violation",
     "AI for fundamental theory"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Lawrence Berry",
@@ -616,7 +651,8 @@
     "GPU ODE solvers",
     "Einstein-Boltzmann solvers",
     "modax"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Charlotte Priestley",
@@ -647,7 +683,8 @@
     "jaxsgp4",
     "Orbit determination",
     "Space situational awareness"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Toby Lovick",
@@ -678,7 +715,8 @@
     "High-dimensional model comparison",
     "Laplace collapsed sampling",
     "Ambient AI lab"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Namu Kroupa",
@@ -704,7 +742,8 @@
     "Nested slice sampling",
     "Hamiltonian Monte Carlo",
     "Quasar time delays"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Dily Ong",
@@ -725,7 +764,8 @@
     "unimpeded",
     "Cosmological tensions",
     "Evolving dark energy"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Sam Leeney",
@@ -752,7 +792,8 @@
     "Bayesian anomaly detection",
     "RFI mitigation",
     "Supernova data curation"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Sinah Legner",
@@ -773,7 +814,8 @@
     "Torsion condensation",
     "Hubble tension",
     "Torsional dark energy"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Metha Prathaban",
@@ -783,7 +825,7 @@
     {
      "role": "PhD student",
      "start": "2022-10-01",
-     "end": null
+     "end": "2026-09-04"
     },
     {
      "role": "Part III student",
@@ -798,7 +840,8 @@
     "Gravitational-wave inference",
     "GPU nested sampling",
     "Hubble constant"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Wei-Ning Deng",
@@ -819,7 +862,8 @@
     "CPT-symmetric universe",
     "Quantised curvature",
     "Kähler-Dirac fermions"
-   ]
+   ],
+   "chapters": []
   },
   {
    "name": "Adam Ormondroyd",
@@ -833,7 +877,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Ayngaran Thavanesan",
@@ -847,7 +892,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Kilian Scheutwinkel",
@@ -861,7 +907,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Thomas Mcaloone",
@@ -875,7 +922,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Isidro Gomez Vargas",
@@ -889,7 +937,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Ian Roque",
@@ -908,7 +957,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Dominic Anstey",
@@ -922,7 +972,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Fruzsina Agocs",
@@ -941,7 +992,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Lukas Hergt",
@@ -955,7 +1007,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Ed Higson",
@@ -969,7 +1022,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Danielle Dineen",
@@ -983,7 +1037,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Allahyar Sahibzada",
@@ -997,7 +1052,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Emma Shen",
@@ -1011,7 +1067,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Panagiotis Mavrogiannis",
@@ -1025,7 +1082,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Jaiman Lad",
@@ -1045,6 +1103,9 @@
    "tags": [
     "Quasar time delays",
     "GPU inference"
+   ],
+   "chapters": [
+    "supernovae"
    ]
   },
   {
@@ -1065,6 +1126,9 @@
    "tags": [
     "Lensed supernovae",
     "Time delays"
+   ],
+   "chapters": [
+    "supernovae"
    ]
   },
   {
@@ -1083,6 +1147,9 @@
    ],
    "tags": [
     "Cosmological tensions"
+   ],
+   "chapters": [
+    "tensions"
    ]
   },
   {
@@ -1103,6 +1170,9 @@
    "tags": [
     "Subthreshold sirens",
     "Gravitational-wave cosmology"
+   ],
+   "chapters": [
+    "gw"
    ]
   },
   {
@@ -1121,8 +1191,16 @@
      "end": null
     }
    ],
-   "themes": [],
-   "tags": []
+   "themes": [
+    "21cm"
+   ],
+   "tags": [
+    "Galaxy SED fitting",
+    "Synference"
+   ],
+   "chapters": [
+    "galaxies"
+   ]
   },
   {
    "name": "Alex Drane",
@@ -1140,8 +1218,16 @@
      "end": null
     }
    ],
-   "themes": [],
-   "tags": []
+   "themes": [
+    "cosmo"
+   ],
+   "tags": [
+    "Quasar time delays",
+    "Gaussian-process kernels"
+   ],
+   "chapters": [
+    "supernovae"
+   ]
   },
   {
    "name": "Harvey Williams",
@@ -1155,7 +1241,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Krish Nanavati",
@@ -1169,7 +1256,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Ming Yang",
@@ -1183,7 +1271,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Will Templeton",
@@ -1197,7 +1286,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Tze Goh",
@@ -1211,7 +1301,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Patrick Lau",
@@ -1225,7 +1316,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Felicity Ibrahim",
@@ -1239,7 +1331,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Nicolas Mediato Diaz",
@@ -1258,7 +1351,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Zixiao Hu",
@@ -1277,7 +1371,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Sankalan Bhattacharyya",
@@ -1291,7 +1386,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Cole Meldorf",
@@ -1305,7 +1401,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Carola Zanoletti",
@@ -1319,7 +1416,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Oliver Normand",
@@ -1333,7 +1431,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Xy Wang",
@@ -1347,7 +1446,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Yoann Launay",
@@ -1361,7 +1461,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Yi Jer Loh",
@@ -1375,7 +1476,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Aleksandr Petrosyan",
@@ -1389,7 +1491,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Deaglan Bartlett",
@@ -1403,7 +1506,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Jamie Bamber",
@@ -1417,7 +1521,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Jessica Rigley",
@@ -1431,7 +1536,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Ward Haddadin",
@@ -1450,7 +1556,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Daniel Manela",
@@ -1464,7 +1571,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Bob Knighton",
@@ -1478,7 +1586,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Stephen Pickman",
@@ -1492,7 +1601,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Logan Crawford",
@@ -1505,8 +1615,16 @@
      "end": null
     }
    ],
-   "themes": [],
-   "tags": []
+   "themes": [
+    "astro"
+   ],
+   "tags": [
+    "Dark sirens",
+    "GRB shadow sirens"
+   ],
+   "chapters": [
+    "gw"
+   ]
   },
   {
    "name": "Sienna Folkes-Miller",
@@ -1519,8 +1637,16 @@
      "end": null
     }
    ],
-   "themes": [],
-   "tags": []
+   "themes": [
+    "astro"
+   ],
+   "tags": [
+    "Dark sirens",
+    "GRB shadow sirens"
+   ],
+   "chapters": [
+    "gw"
+   ]
   },
   {
    "name": "Ayush Singh",
@@ -1533,8 +1659,16 @@
      "end": null
     }
    ],
-   "themes": [],
-   "tags": []
+   "themes": [
+    "astro"
+   ],
+   "tags": [
+    "Dark sirens",
+    "GRB shadow sirens"
+   ],
+   "chapters": [
+    "gw"
+   ]
   },
   {
    "name": "Fedir Boreiko",
@@ -1548,7 +1682,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Ajinkya Naik",
@@ -1562,7 +1697,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Artyom Baryshnikov",
@@ -1576,7 +1712,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Beichen Xu",
@@ -1590,7 +1727,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Mary Letey",
@@ -1604,7 +1742,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Mattia Varrone",
@@ -1618,7 +1757,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Zak Shumaylov",
@@ -1632,7 +1772,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Denis Werth",
@@ -1646,7 +1787,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Liam L.H. Lau",
@@ -1660,7 +1802,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Maxime Jabarian",
@@ -1674,7 +1817,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Elizabeth Guest",
@@ -1688,7 +1832,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   },
   {
    "name": "Shu-Fan Chen",
@@ -1702,7 +1847,8 @@
     }
    ],
    "themes": [],
-   "tags": []
+   "tags": [],
+   "chapters": []
   }
  ]
 }

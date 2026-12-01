@@ -34,26 +34,26 @@ fields:
       - Supernova cosmology
 
   - key: 21cm
-    label: 21-cm & cosmic dawn
+    label: Cosmic dawn & galaxies
     colour: "#D7AF7F"
     accent: "#88602D"
     fill: "#F6F0E5"
     bubble: "#F0C46C"
     topics:
-      - The REACH experiment
-      - Radiometer calibration
+      - The REACH 21-cm experiment
       - Neural signal emulation
+      - High-redshift galaxies
 
   - key: astro
-    label: Galaxies & gravitational waves
+    label: Gravitational waves & exoplanets
     colour: "#EE8866"
     accent: "#A05246"
     fill: "#F8ECE8"
     bubble: "#F29B8F"
     topics:
       - Real-time gravitational waves
-      - High-redshift galaxies
       - Exoplanet surveys
+      - Time-series inference
 
   - key: other
     label: Gravity & particle physics

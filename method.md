@@ -7,7 +7,7 @@ When the code writes itself, how should we do science? When implementation and e
 
 ## Two Revolutions
 
-The first revolution is hardware. The GPU ecosystem, built to service machine learning, now accelerates classical scientific computation by factors of 100–1000× when algorithms can be vectorised and kept on-device. In our area this changes the practical scope of Bayesian inference: nested sampling, marginalisation over large numbers of nuisance parameters, and systematic model comparison become routine rather than exceptional.
+The first revolution is hardware. The GPU ecosystem, built to service machine learning, now substantially accelerates classical scientific computation when algorithms can be vectorised and kept on-device. In our area this changes the practical scope of Bayesian inference: nested sampling, marginalisation over large numbers of nuisance parameters, and systematic model comparison become routine rather than exceptional.
 
 The second revolution is procedural. Large language models reduce the fixed costs of software development and the surrounding overhead: building interfaces, writing tests, translating between languages, navigating legacy codebases, and producing documentation. The analogy we find useful is the CCD transition: digitisation did not change astrophysics, but it changed the economics of data acquisition. LLMs change the economics of code and text production, and thereby shift the equilibrium of research methods.
 

@@ -64,6 +64,7 @@ def main():
             "roles": roles,
             "themes": f.get("themes") or [],
             "tags": f.get("tags") or [],
+            "chapters": f.get("chapters") or [],
         })
     unknown = set(focus) - {p["name"] for p in people}
     if unknown:

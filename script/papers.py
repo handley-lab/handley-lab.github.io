@@ -54,8 +54,8 @@ NS = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/ato
 THEMES = [
     ("methods", "Bayesian inference & AI"),
     ("cosmo", "Early universe & dark energy"),
-    ("21cm", "21-cm & cosmic dawn"),
-    ("astro", "Galaxies & gravitational waves"),
+    ("21cm", "Cosmic dawn & galaxies"),
+    ("astro", "Gravitational waves & exoplanets"),
     ("other", "Gravity & particle physics"),
 ]
 OTHER = "other"
@@ -70,9 +70,10 @@ METHODS = [r"nested sampl", r"sampler", r"sampling algorithm", r"simulation[- ]b
 RULES = [
     ("cosmo", [r"^Planck (19|20)\d\d", r"^Planck intermediate", r"Exploring Cosmic Origins with CORE"]),
     ("21cm", [r"21[- ]?cm", r"\bREACH\b", r"\bSARAS", r"global signal", r"radiometer", r"antenna",
-              r"cosmic dawn", r"reioni[sz]ation", r"\bEoR\b", r"global sky model"]),
+              r"cosmic dawn", r"reioni[sz]ation", r"\bEoR\b", r"global sky model",
+              r"galax", r"hydrodynamic", r"\bFLARES\b", r"\bCAMELS\b", r"spectral energy distribution"]),
     ("astro", [r"gravitational[- ]wave", r"\bLIGO\b", r"\bLISA\b", r"black[- ]hole", r"neutron star",
-               r"transient", r"quasar", r"exoplanet", r"galax", r"satellite"]),
+               r"transient", r"quasar", r"exoplanet", r"time[- ]series", r"satellite"]),
     ("other", [r"dark matter", r"\bWIMP", r"Higgs", r"neutrino", r"axion", r"\bGAMBIT\b", r"global fit",
                r"new physics", r"physical theories", r"materials", r"torsion"]),
     ("methods", METHODS),

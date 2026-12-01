@@ -88,6 +88,8 @@ Person Name:
 ### Data Files (`_data/`)
 
 - `science.yml` — Research themes displayed on science page and landing panels
+- `summary_chapters.yml` — The ten chapters of the group summary for the research carousel at the top of /science/ (`_includes/theme_explorer.html`). Built by `python script/chapters.py` from `handley-lab-summary.tex`: `label`, `theme` and `about` are hand-written and kept on re-runs; papers, representative papers, cards and software are regenerated. Current members without papers are placed on a page by `chapters:` in `assets/group/focus.yaml` (then run `python script/people.py`).
+- `software.yml` — Group packages shown as floating bubbles under "Scientific Software" on /science/ (`name`, `url`, `about`, `topic` = a research-area key that sets the colour)
 - `recipes.yml` — AI Cookbook recipes. When a card's `id` matches a file in `_recipes/<id>.md`, the include adds a "Read full recipe" link to /cookbook/<id>/.
 
 ### AI Cookbook and Papers
@@ -99,7 +101,9 @@ The site has two long-form content channels:
 
 The cookbook include matches companion pages to cards by collection `slug` (Jekyll auto-derives `slug` from filename), so the **filename, the card's `id` field, and the companion page's frontmatter `id` must all agree**.
 
-Recipe card schema: `id`, `title`, `category`, `timebox`, `status`, `summary`, `outcome`, `evidence`; optional: `proposer`, `image`, `image_alt`, `demo_url`, `repo_url`.
+Recipe card schema: `id`, `title`, `category`, `timebox`, `status`, `summary`, `outcome`, `evidence`; optional: `proposer`, `first_recorded`, `image`, `image_alt`, `demo_url`, `repo_url`.
+
+`first_recorded` is a quoted `"YYYY-MM"` or `"YYYY-MM-DD"` giving the earliest evidence found of the workflow being used. It shows as "First recorded" on the card and in the companion page's header (read from the card, so it need not be repeated in the page frontmatter). `/cookbook/` sorts newest first within the Complete and in-development groups; recipes without it go last.
 
 `image` is a site-root-relative path to an image file (e.g. `assets/images/recipes/my-recipe.jpg`). Images are manually chosen — open-source photos, paper figures, or other existing artefacts. No auto-generation. `image_alt` provides the alt text; falls back to the recipe title if omitted. Images are displayed as a bleed header on the archive card; the compact landing card does not show them. Store image files in `assets/images/recipes/`.
 

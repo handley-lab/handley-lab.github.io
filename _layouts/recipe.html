@@ -8,13 +8,19 @@ layout: base
     {%- comment -%} Like the cookbook cards: no status for finished recipes, "In development…" otherwise. {%- endcomment -%}
     {%- assign in_dev = false -%}
     {%- if page.status and page.status != "Complete" -%}{%- assign in_dev = true -%}{%- endif -%}
-    {%- if page.author or page.timebox or in_dev -%}
+    {%- assign card = site.data.recipes | where: "id", page.slug | first -%}
+    {%- assign first_recorded = page.first_recorded | default: card.first_recorded -%}
+    {%- if page.author or page.timebox or first_recorded or in_dev -%}
       <p class="post-meta">
         {%- if page.author -%}{{ page.author }}{%- endif -%}
         {%- if page.author and page.timebox %} · {% endif -%}
         {%- if page.timebox -%}{{ page.timebox }}{%- endif -%}
-        {%- if in_dev -%}
+        {%- if first_recorded -%}
           {%- if page.author or page.timebox %} · {% endif -%}
+          First recorded {% include recipe_date.html value=first_recorded %}
+        {%- endif -%}
+        {%- if in_dev -%}
+          {%- if page.author or page.timebox or first_recorded %} · {% endif -%}
           In development…
         {%- endif -%}
       </p>

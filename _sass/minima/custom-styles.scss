@@ -978,6 +978,14 @@ a:hover {
   flex-wrap: wrap;
 }
 
+/* "First recorded" date, pushed to the bottom-right of the card */
+.recipe-date {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
 .recipe-cta {
   padding: 0.35rem 0.85rem;
   border-radius: 999px;
@@ -2139,4 +2147,479 @@ html {
   display: block;
   padding: 0 0.6rem 0.5rem;
   color: var(--ink-soft);
+}
+
+/* /science/ Scientific Software: floating bubbles (_includes/software_bubbles.html) */
+.software-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 0.6rem;
+  margin: 1.2rem 0 0.4rem;
+  padding: 0.6rem 0;
+}
+
+.software-bubble {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--m) 70%, transparent);
+  background: color-mix(in srgb, var(--m) 18%, var(--panel));
+  color: var(--c);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--m) 25%, transparent);
+  animation: software-float calc(4.5s + var(--i) * 0.15s) ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.73s);
+  transition: transform 0.2s ease, background 0.2s ease;
+
+  /* every third bubble a little larger, so the cloud isn't uniform */
+  &:nth-child(3n + 1) { font-size: 1.02rem; padding: 0.7rem 1.2rem; }
+
+  &:hover,
+  &:focus-visible {
+    animation-play-state: paused;
+    transform: scale(1.08);
+    background: color-mix(in srgb, var(--m) 32%, var(--panel));
+    text-decoration: none;
+  }
+}
+
+@keyframes software-float {
+  from { transform: translateY(-4px); }
+  to   { transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .software-bubble { animation: none; }
+}
+
+.software-caption {
+  min-height: 1.5em;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin: 0.2rem 0 0.6rem;
+}
+
+.software-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 1.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+
+  li::before {
+    content: "";
+    display: inline-block;
+    width: 0.65em;
+    height: 0.65em;
+    margin-right: 0.4em;
+    border-radius: 50%;
+    background: var(--m);
+  }
+}
+
+/* /science/ jump menu */
+.science-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0.5rem;
+
+  a {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    text-decoration: none;
+    &:hover, &:focus-visible { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+  }
+}
+
+/* /science/ floating "Back to top" button, shown once scrolled down */
+.to-top, .to-top:visited {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 50;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 18%, transparent);
+  &:hover, &:focus-visible { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+  &[hidden] { display: none; }
+}
+
+/* Section headings and cards land clear of the top edge when jumped to */
+.post-content h2[id], .science-card, .tx { scroll-margin-top: 1.5rem; }
+.science-card:target { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* /science/ research-theme carousel (_includes/theme_explorer.html) */
+.tx {
+  position: relative;
+  margin: 1.4rem 0 2.2rem;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--panel-strong);
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--ink) 7%, transparent);
+  overflow: hidden;
+}
+.tx-viewport { overflow: hidden; }
+.tx-track { display: flex; align-items: flex-start; transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.tx-page {
+  flex: 0 0 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 3.6rem 1.2rem;
+  border-top: 5px solid var(--m, transparent);
+}
+.tx .tx-title { margin: 0 0 0.45rem; color: var(--c, var(--ink)); font-size: 2.1rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; outline: none; }
+.tx-lead { margin: 0 0 1rem; color: var(--ink-soft); max-width: 46rem; }
+
+.tx-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  transform: translateY(-50%);
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 12%, transparent);
+  &:hover, &:focus-visible { color: var(--accent); border-color: var(--accent); }
+}
+.tx-prev { left: 0.6rem; }
+.tx-next { right: 0.6rem; }
+
+.tx-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 0 1rem;
+  button {
+    width: 0.7rem;
+    height: 0.7rem;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--m, var(--ink-soft));
+    background: transparent;
+    cursor: pointer;
+    &[aria-selected="true"] { background: var(--m, var(--ink-soft)); transform: scale(1.2); }
+  }
+}
+
+/* Home page: the five themes floating in a field */
+.tx-field { position: relative; flex: 1 0 26rem; margin: 0.4rem 0 0.6rem; }
+.tx-blob {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14rem;
+  height: 10.5rem;
+  padding: 1rem;
+  border-radius: 46% 54% 52% 48% / 55% 45% 55% 45%;
+  border: 1.5px solid color-mix(in srgb, var(--m) 75%, transparent);
+  background: color-mix(in srgb, var(--m) 24%, var(--panel));
+  color: var(--c);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--m) 30%, transparent);
+  animation: tx-wander calc(7s + var(--i) * 1.3s) ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -2.1s);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  &:hover, &:focus-visible {
+    animation-play-state: paused;
+    background: color-mix(in srgb, var(--m) 42%, var(--panel));
+    box-shadow: 0 8px 26px color-mix(in srgb, var(--m) 45%, transparent);
+  }
+}
+.tx-blob-label { font-weight: 700; font-size: 1.15rem; line-height: 1.25; text-align: center; }
+/* Centre blob larger; the four fields around it */
+.tx-blob-0 { left: calc(50% - 8.75rem); top: calc(50% - 6.5rem); width: 17.5rem; height: 13rem; }
+.tx-blob-0 .tx-blob-label { font-size: 1.35rem; }
+.tx-blob-1 { left: 3%;  top: 4%; }
+.tx-blob-2 { left: 6%;  bottom: 4%; }
+.tx-blob-3 { right: 3%; top: 4%; }
+.tx-blob-4 { right: 6%; bottom: 4%; }
+
+@keyframes tx-wander {
+  0%   { transform: translate(0, 0) rotate(-1deg); }
+  50%  { transform: translate(10px, -9px) rotate(1deg); }
+  100% { transform: translate(-8px, 7px) rotate(-0.5deg); }
+}
+
+/* Ten chapter blobs, scattered; lines (drawn by the include's script) join
+   areas in the same theme */
+.tx-field--10 { flex-basis: 41rem; }
+.tx-field--10 .tx-blob {
+  z-index: 2;
+  width: var(--w, 12.5rem);
+  height: var(--h, 9rem);
+  padding: 0.9rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.tx-field--10 .tx-blob.is-dragging { cursor: grabbing; z-index: 5; animation-play-state: paused; box-shadow: 0 14px 34px color-mix(in srgb, var(--m) 50%, transparent); }
+.tx-field--10 .tx-blob-label { font-size: 1.32rem; line-height: 1.2; pointer-events: none; }
+/* The methods blue is dim on a blue fill (especially in dark mode): mix in the
+   main text colour so these labels stand out like the others */
+.tx-blob[data-theme="methods"] .tx-blob-label { color: color-mix(in srgb, var(--c) 40%, var(--ink)); }
+.tx-wires { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.tx-wires line { stroke: var(--m); stroke-width: 2; stroke-dasharray: 5 6; stroke-linecap: round; opacity: 0.7; }
+/* Default arrangement (dragged into place 2026-11-30); the script nudges
+   blobs apart if they would overlap at narrower widths */
+.tx-at-gravity     { left: 1%;  top: 9%; }
+.tx-at-foundations { left: 29%; top: 0%; }
+.tx-at-gw          { left: 78%; top: 0%; }
+.tx-at-sbi         { left: 54%; top: 19%; }
+.tx-at-ambient     { left: 31%; top: 38%; }
+.tx-at-21cm        { left: 0%;  top: 40%; }
+.tx-at-supernovae  { left: 67%; top: 42%; }
+.tx-at-primordial  { left: 38%; top: 63%; }
+.tx-at-galaxies    { left: 9%;  top: 75%; }
+.tx-at-tensions    { left: 76%; top: 75%; }
+.tx-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 1.1rem;
+  margin: 0.3rem 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  li::before {
+    content: "";
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-right: 0.4em;
+    border-radius: 50%;
+    background: var(--m);
+  }
+}
+.tx-hint { text-align: center; margin: 0.3rem 0 0.5rem; font-weight: 600; font-size: 1.1rem; color: var(--accent); }
+
+/* Theme pages: floating faces */
+.tx-faces {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--m) 9%, transparent);
+}
+.tx-row { display: flex; align-items: center; gap: 0.8rem; }
+.tx-row-label {
+  flex: 0 0 4.2rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.tx-row-faces { display: flex; flex-wrap: wrap; gap: 0.5rem 0.45rem; }
+.tx-row--past { padding-top: 0.45rem; border-top: 1px dashed color-mix(in srgb, var(--m) 45%, transparent); }
+.tx-row--past .tx-face { width: 2rem; height: 2rem; opacity: 0.85; }
+.tx-row--past .tx-face span { font-size: 0.6rem; }
+/* Hovering a result: its people light up, everyone else fades */
+.tx-faces.is-focused .tx-face { opacity: 0.22; filter: grayscale(0.8); }
+.tx-faces.is-focused .tx-face.is-lit {
+  opacity: 1;
+  filter: none;
+  transform: scale(1.22);
+  z-index: 3;
+  img, span { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 55%, transparent); }
+}
+.tx-face {
+  display: inline-flex;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  text-decoration: none;
+  animation: software-float calc(3.6s + (var(--i) * 0.23s)) ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.61s);
+  transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+  img, span {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--m);
+    background: var(--panel);
+    box-sizing: border-box;
+  }
+  span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  &:hover, &:focus-visible { animation-play-state: paused; transform: scale(1.18); z-index: 4; outline: none; }
+  &:focus-visible img, &:focus-visible span { border-color: var(--accent); }
+}
+/* Orbit layout (a chapter with `orbit:`): everyone now, circling a central label */
+.tx-faces.tx-orbit {
+  display: block;
+  position: relative;
+  height: 23rem;
+  padding: 0;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--m) 16%, transparent) 0%, transparent 70%);
+  .tx-face { position: absolute; width: 2.8rem; height: 2.8rem; margin: -1.4rem 0 0 -1.4rem; }
+  /* everyone else in the group: there, but quieter than the people behind the results */
+  .tx-face.is-dim { opacity: 0.45; filter: grayscale(0.7); }
+  .tx-face.is-dim:hover, .tx-face.is-dim:focus-visible { opacity: 1; filter: none; }
+}
+/* :visited too, so the link keeps its colour after it has been opened;
+   methods blue mixed with the text colour, as on the blue blobs */
+.tx-orbit-core, .tx-orbit-core:visited {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 13rem;
+  height: 8.5rem;
+  padding: 1rem;
+  border-radius: 46% 54% 52% 48% / 55% 45% 55% 45%;
+  border: 1.5px solid var(--m);
+  background: color-mix(in srgb, var(--m) 26%, var(--panel));
+  color: color-mix(in srgb, var(--c) 40%, var(--ink));
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--m) 35%, transparent);
+  animation: tx-breathe 6s ease-in-out infinite alternate;
+  &:hover, &:focus-visible { background: color-mix(in srgb, var(--m) 40%, var(--panel)); text-decoration: none; }
+}
+@keyframes tx-breathe {
+  from { transform: translate(-50%, -50%) scale(1); }
+  to   { transform: translate(-50%, -50%) scale(1.04); }
+}
+.tx-caption { min-height: 1.4em; margin: 0.45rem 0 0.9rem; text-align: center; font-size: 0.85rem; color: var(--ink-soft); }
+
+/* Theme pages: representative results, all the same size */
+.tx .tx-sub { margin: 0 0 0.55rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+.tx-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 0.7rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  li { margin: 0; display: flex; }
+}
+/* :visited listed too, or the site-wide a:visited colour (more specific) turns opened tiles blue */
+.tx-result, .tx-result:visited {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+  min-height: 9.2rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--m) 55%, var(--line));
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  strong {
+    font-size: 1.1rem;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  &:hover, &:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--m);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--m) 30%, transparent);
+    text-decoration: none;
+    strong { color: var(--c); }
+  }
+}
+.tx-result--card { background: color-mix(in srgb, var(--m) 14%, var(--panel)); }
+.tx-result--recipe { background: color-mix(in srgb, var(--accent) 10%, var(--panel)); border-style: dashed; }
+.tx-kind { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--c); }
+.tx-meta {
+  margin-top: auto;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tx-foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; }
+.tx-more { font-weight: 600; white-space: nowrap; }
+.tx-software { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+.tx-software li { margin: 0; }
+.tx-software a {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--m) 70%, transparent);
+  background: color-mix(in srgb, var(--m) 16%, var(--panel));
+  color: var(--c);
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+@media (max-width: 1000px) {
+  .tx-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .tx-page { padding: 1.2rem 1rem 1rem; }
+  .tx-arrow { top: 1.9rem; transform: none; width: 2rem; height: 2rem; font-size: 1.2rem; }
+  .tx-prev { left: auto; right: 2.9rem; }
+  .tx-next { right: 0.6rem; }
+  .tx .tx-title { padding-right: 5.4rem; font-size: 1.6rem; }
+  .tx-results { grid-template-columns: 1fr; }
+  .tx-result { min-height: 0; }
+  .tx-row { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+  .tx-row-label { flex-basis: auto; }
+  .tx-field { flex-basis: auto; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 0.7rem; }
+  .tx-blob, .tx-blob-0, .tx-field--10 .tx-blob { position: static; width: 9.5rem; height: 7rem; cursor: pointer; touch-action: auto; }
+  .tx-wires { display: none; }
+  .tx-faces.tx-orbit { height: 18rem; .tx-face { width: 2.1rem; height: 2.1rem; margin: -1.05rem 0 0 -1.05rem; } }
+  .tx-orbit-core { width: 9rem; height: 6rem; font-size: 0.95rem; }
+  .tx-blob-0 .tx-blob-label, .tx-blob-label, .tx-field--10 .tx-blob-label { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-track { transition: none; }
+  .tx-blob, .tx-face, .tx-orbit-core { animation: none; }
 }

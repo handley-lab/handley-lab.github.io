@@ -1,0 +1,480 @@
+{%- comment -%}
+  Research carousel at the top of /science/, one page per chapter of the
+  group summary (_data/summary_chapters.yml, built by script/chapters.py),
+  each coloured by its theme in _data/research_areas.yml.
+
+  Page 0: the ten chapters as floating blobs, coloured by the five themes (key
+  underneath), sized by their number of papers, in the arrangement set in the
+  stylesheet (.tx-at-<key>), with a line joining areas in the same theme. Drag them around; click one to open it.
+  Pages 1–10: title, description, the people who work on it as floating faces
+  (current above past, smaller), nine representative results — AI Cookbook
+  recipes where the chapter lists some (`recipes:`), cards further down the
+  page, then papers chosen so every current member who has published here is
+  linked from at least one (then past members), topped up with the papers the
+  chapter cites most — and
+  the group's software for it. Hovering a result lights up its people.
+  A chapter with `orbit:` instead shows every current member circling a central
+  label (the Ambient AI Lab, around The New Scientific Method); people not
+  involved in that page's results are dimmed until hovered.
+  Every page is the height of the tallest. ‹ › buttons, the dots, arrow keys
+  and swipes move between pages; /science/#chapter=<key> opens one directly.
+
+  People: past and present PI, postdocs, PhD, Part III and summer students
+  (roles from assets/papers/people.json) who wrote a paper the summary
+  catalogues under the chapter, plus current members placed there by
+  `chapters:` in assets/group/focus.yaml.
+{%- endcomment -%}
+{%- assign chapters = site.data.summary_chapters -%}
+<section class="tx" id="themes" aria-roledescription="carousel" aria-label="Research">
+  <button type="button" class="tx-arrow tx-prev" aria-label="Previous page">‹</button>
+  <button type="button" class="tx-arrow tx-next" aria-label="Next page">›</button>
+
+  <div class="tx-viewport">
+    <div class="tx-track">
+
+      <div class="tx-page tx-home" role="group" aria-roledescription="slide" aria-label="Research">
+        <div class="tx-field tx-field--10">
+          <svg class="tx-wires" aria-hidden="true"></svg>
+          {%- for c in chapters -%}
+            <button type="button" class="tx-blob tx-at-{{ c.key }}" data-go="{{ forloop.index }}" data-theme="{{ c.theme }}" data-size="{{ c.papers | size }}"
+                    style="--c: var(--topic-{{ c.theme }}); --m: var(--topic-{{ c.theme }}-mark); --i: {{ forloop.index0 }};">
+              <span class="tx-blob-label">{{ c.label | replace: " & ", "<br>&amp; " }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+        <ul class="tx-legend" aria-label="Colours">
+          {%- assign ra = site.data.research_areas -%}
+          {%- assign areas = ra.fields | unshift: ra.centre -%}
+          {%- for a in areas -%}<li style="--m: var(--topic-{{ a.key }}-mark);">{{ a.label }}</li>{%- endfor -%}
+        </ul>
+        <p class="tx-hint">Click an area to explore it, drag them around, or use ‹ › to step through.</p>
+      </div>
+
+      {%- for c in chapters -%}
+      <div class="tx-page tx-theme" role="group" aria-roledescription="slide" aria-label="{{ c.label }}" data-key="{{ c.key }}"
+           style="--c: var(--topic-{{ c.theme }}); --m: var(--topic-{{ c.theme }}-mark);" inert>
+        <h2 class="tx-title">{{ c.label }}</h2>
+        <p class="tx-lead">{{ c.about }}</p>
+        <div class="tx-faces" aria-label="People"></div>
+        <p class="tx-caption" aria-live="polite">Hover over a face to see who it is.</p>
+        <h3 class="tx-sub">Representative results</h3>
+        <ul class="tx-results"></ul>
+        <div class="tx-foot">
+          <ul class="tx-software" aria-label="Software"></ul>
+          <a class="tx-more" href="{{ '/papers/' | relative_url }}#theme={{ c.theme }}">More in the papers map →</a>
+        </div>
+      </div>
+      {%- endfor -%}
+
+    </div>
+  </div>
+
+  <div class="tx-dots" role="tablist" aria-label="Pages">
+    <button type="button" role="tab" data-go="0" aria-label="All areas"></button>
+    {%- for c in chapters -%}
+      <button type="button" role="tab" data-go="{{ forloop.index }}" aria-label="{{ c.label }}" style="--m: var(--topic-{{ c.theme }}-mark);"></button>
+    {%- endfor -%}
+  </div>
+</section>
+
+<script type="application/json" id="tx-data">
+{
+  "chapters": {{ chapters | jsonify }},
+  "cards": [
+    {%- for c in site.data.science -%}
+    {"theme": {{ c.theme | jsonify }}, "title": {{ c.title | jsonify }}, "claims": {{ c.claims | jsonify }}, "people": {{ c.people | jsonify }}, "link": {{ c.link | jsonify }}, "area": {{ c.area | jsonify }}, "id": {{ c.theme | slugify | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ],
+  "recipes": [
+    {%- for r in site.data.recipes -%}
+    {%- assign long_form = site.recipes | where: "slug", r.id | first -%}
+    {"id": {{ r.id | jsonify }}, "title": {{ r.title | jsonify }}, "proposer": {{ r.proposer | jsonify }}, "category": {{ r.category | jsonify }}, "url": {% if long_form %}{{ long_form.url | relative_url | jsonify }}{% else %}{{ '/cookbook/' | relative_url | append: '#' | append: r.id | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ],
+  "software": [
+    {%- for s in site.data.software -%}
+    {"name": {{ s.name | jsonify }}, "url": {{ s.url | jsonify }}, "about": {{ s.about | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ],
+  "papers": "{{ '/assets/papers/papers.json' | relative_url }}?v={{ site.time | date: '%s' }}",
+  "people": "{{ '/assets/papers/people.json' | relative_url }}?v={{ site.time | date: '%s' }}",
+  "group": "{{ '/group/' | relative_url }}"
+}
+</script>
+
+<script>
+(function () {
+  var root = document.querySelector('.tx');
+  if (!root) return;
+  var cfg = JSON.parse(document.getElementById('tx-data').textContent);
+  var track = root.querySelector('.tx-track');
+  var viewport = root.querySelector('.tx-viewport');
+  var pages = root.querySelectorAll('.tx-page');
+  var dots = root.querySelectorAll('.tx-dots button');
+  var index = 0;
+
+  var MAIN = ['PI', 'Postdoc', 'PhD student', 'Part III student', 'Summer student'];
+  var RESULTS = 9;
+  var GREEK = {alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Lambda: 'Λ', lambda: 'λ', mu: 'μ', nu: 'ν', sigma: 'σ', tau: 'τ', omega: 'ω', Omega: 'Ω', sim: '~', times: '×'};
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+  // Paper titles carry arXiv LaTeX such as $\beta$-flows; show them as plain text
+  var plain = function (t) {
+    return t.replace(/\$/g, '').replace(/\\(?:mathrm|mathbf|rm|text|texttt|textit|emph)\{([^}]*)\}/g, '$1')
+      .replace(/\\(alpha|beta|gamma|delta|Lambda|lambda|mu|nu|sigma|tau|omega|Omega|sim|times)(?![a-z])/g, function (_, w) { return GREEK[w]; })
+      .replace(/\\([a-zA-Z]+)/g, '$1').replace(/[{}^_~]/g, function (c) { return c === '~' ? ' ' : ''; });
+  };
+  // Same slug as the /group/ page uses for its card ids
+  var slug = function (n) { return n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  var initials = function (n) { return n.split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase(); };
+  var surname = function (n) { var p = n.trim().split(/\s+/); return p[p.length - 1]; };
+  var today = new Date().toISOString().slice(0, 10);
+  // Recipe "proposer" lists names joined by "and", "/" or ","; lowercase notes aren't names
+  var cooks = function (s) { return (s || '').replace(/ and /g, '/').replace(/,/g, '/').split('/').map(function (n) { return n.trim(); }).filter(function (n) { return n && n[0] !== n[0].toLowerCase(); }); };
+
+  // ---- paging ----
+  // Every page takes the height of the tallest, so all pages are the same size
+  function fit() {
+    pages.forEach(function (p) { p.style.minHeight = ''; });
+    var h = 0;
+    pages.forEach(function (p) { h = Math.max(h, p.offsetHeight); });
+    pages.forEach(function (p) { p.style.minHeight = h + 'px'; });
+    viewport.style.height = h + 'px';
+  }
+  function go(i) {
+    index = (i + pages.length) % pages.length;
+    track.style.transform = 'translateX(' + (-100 * index) + '%)';
+    pages.forEach(function (p, k) { if (k === index) p.removeAttribute('inert'); else p.setAttribute('inert', ''); });
+    dots.forEach(function (d, k) { d.setAttribute('aria-selected', String(k === index)); });
+    fit();
+  }
+  root.querySelector('.tx-prev').addEventListener('click', function () { go(index - 1); });
+  root.querySelector('.tx-next').addEventListener('click', function () { go(index + 1); });
+  root.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      if (b.dataset.dragged) { delete b.dataset.dragged; e.preventDefault(); return; }
+      go(+b.dataset.go);
+    });
+  });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { go(index - 1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { go(index + 1); e.preventDefault(); }
+  });
+  var x0 = null;
+  viewport.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, {passive: true});
+  viewport.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
+  });
+  window.addEventListener('resize', fit);
+
+  // ---- home page: a line between areas in the same theme, following the blobs ----
+  var field = root.querySelector('.tx-field--10');
+  var wires = field && field.querySelector('.tx-wires');
+  if (wires) {
+    var blobs = Array.prototype.slice.call(field.querySelectorAll('.tx-blob'));
+    var pairs = [];
+    blobs.forEach(function (b, i) {
+      // chain each blob to the previous one in its theme
+      for (var j = i - 1; j >= 0; j--) if (blobs[j].dataset.theme === b.dataset.theme) { pairs.push([blobs[j], b]); break; }
+    });
+    wires.innerHTML = pairs.map(function (p) {
+      return '<line style="--m: var(--topic-' + p[0].dataset.theme + '-mark)"></line>';
+    }).join('');
+    var lines = wires.querySelectorAll('line');
+    var draw = function () {
+      var f = field.getBoundingClientRect();
+      pairs.forEach(function (p, k) {
+        var a = p[0].getBoundingClientRect(), b = p[1].getBoundingClientRect();
+        lines[k].setAttribute('x1', a.left + a.width / 2 - f.left); lines[k].setAttribute('y1', a.top + a.height / 2 - f.top);
+        lines[k].setAttribute('x2', b.left + b.width / 2 - f.left); lines[k].setAttribute('y2', b.top + b.height / 2 - f.top);
+      });
+    };
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var free = function () { return getComputedStyle(blobs[0]).position === 'absolute'; };
+
+    // Size each blob by how many papers its area has, and give it its own wobbly shape
+    var counts = blobs.map(function (b) { return +b.dataset.size || 1; });
+    var lo = Math.min.apply(null, counts), hi = Math.max.apply(null, counts);
+    // A fixed wobbly shape per area, from a small hash of its key
+    var seed = 1;
+    var rnd = function (a, b) { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); };
+    blobs.forEach(function (b, i) {
+      seed = Array.prototype.reduce.call(b.className, function (h, c) { return (h * 31 + c.charCodeAt(0)) % 2147483647; }, 7) || 1;
+      var t = hi > lo ? Math.sqrt((counts[i] - lo) / (hi - lo)) : 0.5;
+      var w = 12.5 + 3.5 * t;
+      b.style.setProperty('--w', w.toFixed(2) + 'rem');
+      b.style.setProperty('--h', (w * 0.72).toFixed(2) + 'rem');
+      b.style.borderRadius = [rnd(38, 62), rnd(38, 62), rnd(38, 62), rnd(38, 62)].map(Math.round).join('% ') + '% / ' +
+        [rnd(40, 60), rnd(40, 60), rnd(40, 60), rnd(40, 60)].map(Math.round).join('% ') + '%';
+    });
+
+    // Start from the arrangement in the stylesheet, then nudge apart any that
+    // overlap at this width (kept as percentages, so resizing is fine)
+    var place = function () {
+      if (!free()) return;
+      var W = field.clientWidth, H = field.clientHeight;
+      blobs.forEach(function (b) { b.style.left = ''; b.style.top = ''; });
+      var boxes = blobs.map(function (b) { return {x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight}; });
+      // Settle: push overlapping blobs apart along their shallower overlap
+      var pad = 14;
+      for (var it = 0; it < 300; it++) {
+        var moved = false;
+        for (var i = 0; i < boxes.length; i++) for (var j = i + 1; j < boxes.length; j++) {
+          var A = boxes[i], B = boxes[j];
+          var ox = Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x) + pad;
+          var oy = Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y) + pad;
+          if (ox <= 0 || oy <= 0) continue;
+          moved = true;
+          if (ox < oy) { var sx = (A.x < B.x ? -1 : 1) * ox / 2; A.x += sx; B.x -= sx; }
+          else { var sy = (A.y < B.y ? -1 : 1) * oy / 2; A.y += sy; B.y -= sy; }
+        }
+        boxes.forEach(function (o) { o.x = Math.min(Math.max(o.x, 0), W - o.w); o.y = Math.min(Math.max(o.y, 0), H - o.h); });
+        if (!moved) break;
+      }
+      blobs.forEach(function (b, i) {
+        b.style.left = (100 * boxes[i].x / W).toFixed(2) + '%';
+        b.style.top = (100 * boxes[i].y / H).toFixed(2) + '%';
+        b.style.right = 'auto'; b.style.bottom = 'auto';
+      });
+    };
+    place();
+    // Fonts can change the blob sizes, so lay them out again once everything has loaded
+    window.addEventListener('load', place);
+
+    // Drag a blob around; a short press without moving still opens it
+    blobs.forEach(function (b) {
+      var start = null;
+      b.addEventListener('pointerdown', function (e) {
+        if (!free() || e.button !== 0) return;
+        start = {x: e.clientX, y: e.clientY, left: b.offsetLeft, top: b.offsetTop, moved: false};
+        b.setPointerCapture(e.pointerId);
+      });
+      b.addEventListener('pointermove', function (e) {
+        if (!start) return;
+        var dx = e.clientX - start.x, dy = e.clientY - start.y;
+        if (!start.moved && Math.hypot(dx, dy) < 5) return;
+        start.moved = true;
+        b.classList.add('is-dragging');
+        var W = field.clientWidth, H = field.clientHeight;
+        var x = Math.min(Math.max(start.left + dx, 0), W - b.offsetWidth);
+        var y = Math.min(Math.max(start.top + dy, 0), H - b.offsetHeight);
+        b.style.left = (100 * x / W).toFixed(2) + '%';
+        b.style.top = (100 * y / H).toFixed(2) + '%';
+        if (still) draw();
+      });
+      var end = function () {
+        if (!start) return;
+        if (start.moved) b.dataset.dragged = '1';
+        b.classList.remove('is-dragging');
+        start = null;
+      };
+      b.addEventListener('pointerup', end);
+      b.addEventListener('pointercancel', end);
+    });
+
+    (function loop() {
+      if (index === 0) draw();
+      if (!still) requestAnimationFrame(loop);
+    })();
+    window.addEventListener('resize', draw);
+  }
+
+  // ---- faces ----
+  function face(p, i) {
+    var img = p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">' : '<span>' + esc(initials(p.name)) + '</span>';
+    var tag = p.card ? 'a' : 'span';
+    var href = p.card ? ' href="' + cfg.group + '#' + slug(p.name) + '"' : '';
+    var tip = p.name + ' · ' + p.role + (p.paper ? ' — ' + plain(p.paper.title) : (p.recipe ? ' — ' + p.recipe.title : (p.quiet ? '' : ' · just started')));
+    return '<' + tag + ' class="tx-face"' + href + ' style="--i:' + i + '" data-name="' + esc(p.name) + '" data-tip="' + esc(tip) + '" aria-label="' + esc(tip) + '" tabindex="0">' + img + '</' + tag + '>';
+  }
+
+  Promise.all([fetch(cfg.papers).then(function (r) { return r.json(); }), fetch(cfg.people).then(function (r) { return r.json(); })])
+  .then(function (res) {
+    var byId = {};
+    res[0].papers.forEach(function (p) { byId[p.arxiv] = p; });
+    var main = {};
+    res[1].people.forEach(function (p) {
+      var roles = p.roles.filter(function (r) { return MAIN.indexOf(r.role) >= 0; });
+      if (!roles.length) return;
+      main[p.name] = {
+        name: p.name, image: p.image, card: p.card, chapters: p.chapters || [],
+        role: roles[0].role.replace(' student', ''),
+        // Current only through a main-group role that has started and not ended — the
+        // same rule as the papers page, so a former student now a Co-I counts as past
+        current: roles.some(function (r) { return r.start <= today && (!r.end || r.end >= today); })
+      };
+    });
+
+    cfg.chapters.forEach(function (ch) {
+      var page = root.querySelector('.tx-theme[data-key="' + ch.key + '"]');
+
+      // People: main-group authors of this chapter's papers (each with their most
+      // cited one here), plus current members placed here who haven't published yet
+      var people = {};
+      (ch.papers || []).forEach(function (id) {
+        var p = byId[id];
+        if (!p) return;
+        p.group.forEach(function (g) {
+          var m = main[g.name];
+          if (!m) return;
+          var cur = people[g.name], c = +p.citations || 0;
+          if (!cur || c > cur.cites || (c === cur.cites && p.date > cur.paper.date)) people[g.name] = Object.assign({}, m, {paper: p, cites: c});
+        });
+      });
+      Object.keys(main).forEach(function (n) {
+        var m = main[n];
+        if (!people[n] && m.current && m.chapters.indexOf(ch.key) >= 0) people[n] = Object.assign({}, m, {paper: null});
+      });
+      // AI Cookbook recipes chosen for this chapter bring their cooks with them
+      var recipes = (ch.recipes || []).map(function (id) { return cfg.recipes.find(function (r) { return r.id === id; }); }).filter(Boolean);
+      recipes.forEach(function (r) {
+        r.names = cooks(r.proposer);
+        r.names.forEach(function (n) { if (main[n] && !people[n]) people[n] = Object.assign({}, main[n], {paper: null, recipe: r}); });
+      });
+      // So do the people on this chapter's cards further down the page
+      cfg.cards.filter(function (c) { return !ch.hide_cards && (ch.cards || []).indexOf(c.theme) >= 0; }).forEach(function (c) {
+        (c.people || '').split(',').map(function (n) { return n.trim(); }).forEach(function (n) {
+          if (main[n] && !people[n]) people[n] = Object.assign({}, main[n], {paper: null, recipe: {title: c.title}});
+        });
+      });
+      var list = Object.keys(people).map(function (n) { return people[n]; })
+        .sort(function (a, b) { return surname(a.name).localeCompare(surname(b.name)); });
+      var now = list.filter(function (m) { return m.current; });
+      var past = list.filter(function (m) { return !m.current; });
+      var row = function (label, ps, cls, off) {
+        return ps.length ? '<div class="tx-row ' + cls + '"><span class="tx-row-label">' + label + '</span><div class="tx-row-faces">' +
+          ps.map(function (m, i) { return face(m, i + off); }).join('') + '</div></div>' : '';
+      };
+      var faces = page.querySelector('.tx-faces');
+      if (ch.orbit) {
+        // Everyone in the group now, circling a central label: an inner and an outer ring
+        var everyone = Object.keys(main).map(function (n) { return main[n]; }).filter(function (m) { return m.current; })
+          // no "just started" here: the orbit is simply everyone in the group now
+          .map(function (m) { return people[m.name] || Object.assign({}, m, {paper: null, quiet: true, dim: true}); })
+          .sort(function (a, b) { return surname(a.name).localeCompare(surname(b.name)); });
+        var inner = Math.round(everyone.length * 0.38);
+        var spots = everyone.map(function (m, i) {
+          var ring = i < inner ? 0 : 1, k = ring ? i - inner : i, n = ring ? everyone.length - inner : inner;
+          var a = (k / n) * 2 * Math.PI + (ring ? 0.2 : -0.35);
+          var rx = ring ? 46 : 30, ry = ring ? 44 : 33;
+          return face(m, i).replace('class="tx-face"', 'class="tx-face' + (m.dim ? ' is-dim' : '') + '"').replace(' style="--i:', ' style="left:' + (50 + rx * Math.cos(a)).toFixed(1) + '%;top:' + (50 + ry * Math.sin(a)).toFixed(1) + '%;--i:');
+        });
+        faces.classList.add('tx-orbit');
+        faces.innerHTML = '<a class="tx-orbit-core" href="' + esc(ch.orbit_url || '#') + '">' + esc(ch.orbit) + '</a>' + spots.join('');
+        faces.setAttribute('aria-label', everyone.length + ' current group members');
+      } else {
+        faces.innerHTML = row('Current', now, 'tx-row--now', 0) + row('Past', past, 'tx-row--past', now.length);
+        faces.setAttribute('aria-label', list.length + ' people');
+      }
+
+      // Results: this chapter's cards further down the page (GPU first, up to
+      // three), then the papers the chapter cites most
+      var cards = cfg.cards.filter(function (c) { return !ch.hide_cards && (ch.cards || []).indexOf(c.theme) >= 0; })
+        .sort(function (a, b) { return (a.area === 'GPUs for Science' ? 0 : 1) - (b.area === 'GPUs for Science' ? 0 : 1); })
+        .slice(0, Math.max(0, Math.min(3, RESULTS - recipes.length)));
+      // Papers: chosen so the results together link to every current member who
+      // has published here (then past members), topped up with the papers the
+      // chapter cites most. Ties go to papers the summary cites, then citations.
+      var shown = cards.map(function (c) { return (c.link || '').split('/abs/')[1]; });
+      var covered = {};
+      recipes.forEach(function (r) { r.names.forEach(function (n) { covered[n] = true; }); });
+      cards.forEach(function (c) { (c.people || '').split(',').forEach(function (n) { covered[n.trim()] = true; }); });
+      var rep = ch.representative || [];
+      var pool = (ch.papers || []).filter(function (id) { return byId[id] && shown.indexOf(id) < 0; });
+      var authors = function (id) { return byId[id].group.map(function (g) { return g.name; }).filter(function (n) { return main[n]; }); };
+      var room = Math.max(0, RESULTS - recipes.length - cards.length);
+      var picks = [];
+      var take = function (wanted) {
+        while (picks.length < room) {
+          var best = null, bestKey = null;
+          pool.forEach(function (id) {
+            if (picks.indexOf(id) >= 0) return;
+            var gain = authors(id).filter(function (n) { return !covered[n] && wanted(n); }).length;
+            if (!gain) return;
+            var r = rep.indexOf(id);
+            var key = [gain, r < 0 ? -99 : -r, +byId[id].citations || 0];
+            if (!bestKey || key[0] > bestKey[0] || (key[0] === bestKey[0] && (key[1] > bestKey[1] || (key[1] === bestKey[1] && key[2] > bestKey[2])))) { best = id; bestKey = key; }
+          });
+          if (!best) return;
+          picks.push(best);
+          authors(best).forEach(function (n) { covered[n] = true; });
+        }
+      };
+      take(function (n) { return main[n].current; });
+      take(function () { return true; });
+      // Top up with the papers whose authors are least represented so far, so no
+      // one person fills the remaining slots (ties: papers the summary cites most)
+      var seen = {};
+      Object.keys(covered).forEach(function (n) { seen[n] = 1; });
+      picks.forEach(function (id) { authors(id).forEach(function (n) { seen[n] = (seen[n] || 0) + 1; }); });
+      while (picks.length < room) {
+        var best = null, bestScore = -1;
+        rep.concat(pool).forEach(function (id) {
+          if (!byId[id] || shown.indexOf(id) >= 0 || picks.indexOf(id) >= 0) return;
+          var score = authors(id).reduce(function (t, n) { return t + 1 / (1 + (seen[n] || 0)); }, 0);
+          if (score > bestScore + 1e-9) { best = id; bestScore = score; }
+        });
+        if (!best) break;
+        picks.push(best);
+        authors(best).forEach(function (n) { seen[n] = (seen[n] || 0) + 1; });
+      }
+      picks = picks.map(function (id) { return byId[id]; });
+
+      var recipeTiles = recipes.map(function (r) {
+        return '<li><a class="tx-result tx-result--recipe" href="' + esc(r.url) + '" data-people="' + esc(r.names.join('|')) + '">' +
+          '<span class="tx-kind">AI Cookbook recipe →</span>' +
+          '<strong>' + esc(r.title) + '</strong>' +
+          '<span class="tx-meta">' + esc(r.names.join(', ') || r.category || '') + '</span></a></li>';
+      });
+      var tiles = recipeTiles.concat(cards.map(function (c) {
+        var where = c.area === 'GPUs for Science' ? 'GPU result' : (c.area === 'Methodology' ? 'Method' : 'CPU result');
+        var names = (c.people || '').split(',').map(function (n) { return n.trim(); }).filter(Boolean);
+        return '<li><a class="tx-result tx-result--card" href="#' + c.id + '" data-people="' + esc(names.join('|')) + '">' +
+          '<span class="tx-kind">' + where + ' · on this page ↓</span>' +
+          '<strong>' + esc(c.title) + '</strong>' +
+          '<span class="tx-meta">' + esc(c.claims || c.people || '') + '</span></a></li>';
+      })).concat(picks.map(function (p) {
+        var who = p.group.filter(function (g) { return main[g.name]; }).map(function (g) { return g.name; });
+        return '<li><a class="tx-result tx-result--paper" href="https://arxiv.org/abs/' + esc(p.arxiv) + '" target="_blank" rel="noopener noreferrer" data-people="' + esc(who.join('|')) + '">' +
+          '<span class="tx-kind">Paper · ' + esc(p.date.slice(0, 4)) + ' ↗</span>' +
+          '<strong>' + esc(plain(p.title)) + '</strong>' +
+          '<span class="tx-meta">' + esc(who.join(', ')) + '</span></a></li>';
+      }));
+      page.querySelector('.tx-results').innerHTML = tiles.slice(0, RESULTS).join('');
+
+      page.querySelector('.tx-software').innerHTML = cfg.software.filter(function (s) { return (ch.software || []).indexOf(s.name) >= 0; })
+        .map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(s.about) + '">' + esc(s.name) + '</a></li>'; }).join('');
+
+      // Caption on hovering a face; hovering a result lights up its people
+      var cap = page.querySelector('.tx-caption'), idle = cap.textContent;
+      page.querySelectorAll('[data-tip]').forEach(function (f) {
+        var on = function () { cap.textContent = f.dataset.tip; };
+        var off = function () { cap.textContent = idle; };
+        f.addEventListener('mouseenter', on); f.addEventListener('focus', on);
+        f.addEventListener('mouseleave', off); f.addEventListener('blur', off);
+      });
+      page.querySelectorAll('.tx-result').forEach(function (r) {
+        var names = (r.dataset.people || '').split('|').filter(Boolean);
+        var on = function () {
+          faces.classList.add('is-focused');
+          faces.querySelectorAll('.tx-face').forEach(function (f) { f.classList.toggle('is-lit', names.indexOf(f.dataset.name) >= 0); });
+        };
+        var off = function () {
+          faces.classList.remove('is-focused');
+          faces.querySelectorAll('.is-lit').forEach(function (f) { f.classList.remove('is-lit'); });
+        };
+        r.addEventListener('mouseenter', on); r.addEventListener('focus', on);
+        r.addEventListener('mouseleave', off); r.addEventListener('blur', off);
+      });
+    });
+
+    var m = location.hash.match(/^#chapter=([\w-]+)$/);
+    var k = m ? cfg.chapters.findIndex(function (c) { return c.key === m[1]; }) : -1;
+    go(k >= 0 ? k + 1 : index);
+    if (k >= 0) root.scrollIntoView();
+  });
+
+  go(0);
+})();
+</script>

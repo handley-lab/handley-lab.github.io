@@ -9,7 +9,7 @@
   A lone card in its section (e.g. Methodology) spans the full width.
 {%- endcomment -%}
 {%- assign item = include.item -%}
-<article class="feature-card recipe-card science-card">
+<article class="feature-card recipe-card science-card" id="{{ item.theme | slugify }}">
   <div class="recipe-card-top">
     <span class="recipe-tag">{{ item.theme }}</span>
   </div>
