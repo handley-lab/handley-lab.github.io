@@ -120,7 +120,18 @@ include:
   - "2610.27328"
   - "2610.30244"
 
-# arXiv IDs to hide: false name matches, or papers the group doesn't count as its own.
+# Group papers that are not on arXiv (Zenodo preprints, journal-only papers).
+# Always shown, like `include`. Give a `doi`: title, authors, date and abstract
+# are looked up from doi.org. Without a DOI, give `url`, `title`, `authors`,
+# `date` and `abstract` by hand. Anything written here wins over the lookup.
+# Optional: `pdf` (direct PDF link), `source` (shown as "Read on <source>").
+external:
+  - doi: "10.5281/zenodo.25215718"  # Breaking the Mass-Sheet Degeneracy with Gaia Quasar Variability
+    url: "https://zenodo.org/records/25215718"
+    pdf: "https://zenodo.org/records/25215718/files/main.pdf?download=1"
+
+# Papers to hide (arXiv IDs, or DOIs for external papers): false name matches,
+# or papers the group doesn't count as its own.
 exclude: []
 
 # Fix a paper's theme. Keys: methods, cosmo, 21cm (cosmic dawn & galaxies, incl. 21-cm),
@@ -190,3 +201,4 @@ theme:
   "2610.19000": cosmo  # jax-SNANA: A GPU-accelerated Supernova Framework for the SBI Era
   "2610.27328": astro  # Core-Collapse Supernova Rates in the Dark Energy Survey
   "2610.30244": cosmo  # 2Flow2SN: Dusty Supernova Cosmology with Photometric Redshifts and Con
+  "10.5281/zenodo.25215718": cosmo  # Breaking the Mass-Sheet Degeneracy with Gaia Quasar Variability

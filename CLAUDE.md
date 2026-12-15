@@ -33,7 +33,7 @@ python script/papers.py                     # Find group papers on arXiv → ass
 python script/people.py                     # Group faces for the map → assets/papers/people.json (offline)
 ```
 
-Not scheduled: run it by hand (`--days 10` adds new papers from the last 10 days and refreshes citations) and open a PR for review. Corrections go in `_data/paper_overrides.yml`. See `skills/website/SKILL.md` § Paper map.
+Not scheduled: run it by hand (`--days 10` adds new papers from the last 10 days and refreshes citations) and open a PR for review. Corrections go in `_data/paper_overrides.yml`; papers that are not on arXiv (e.g. Zenodo preprints) go in its `external` list by DOI or URL. See `skills/website/SKILL.md` § Paper map.
 
 ## Architecture
 

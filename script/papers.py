@@ -7,6 +7,10 @@ after leaving, for papers that land late). Large collaboration papers only
 count when a group member is first author. _data/paper_overrides.yml can force
 papers in or out and fix themes; everything else is automatic.
 
+Papers that are not on arXiv (a Zenodo preprint, a journal-only paper) go in
+`external` in _data/paper_overrides.yml, by DOI or URL. They are always shown,
+like `include`, and keep a "doi" and "url" in place of an "arxiv" ID.
+
 Each paper gets citation counts (INSPIRE-HEP, then NASA ADS for papers INSPIRE
 lacks, if an ADS token is in ADS_TOKEN or ~/.ads/dev_key), group-author photos
 and a broad theme. No API keys needed; without an ADS token, papers INSPIRE
@@ -41,6 +45,7 @@ PI = "Will Handley"
 PI_FEED = "https://arxiv.org/a/handley_w_1.atom"
 ARXIV_API = "https://export.arxiv.org/api/query"
 INSPIRE_API = "https://inspirehep.net/api/literature"
+DOI_RESOLVER = "https://doi.org/"
 ADS_API = "https://api.adsabs.harvard.edu/v1/search/query"
 SEARCHED_ROLES = ("pi", "postdoc", "phd")
 GRACE = dt.timedelta(days=365)
@@ -109,6 +114,11 @@ def find(members, author):
 
 def to_date(value):
     return value if isinstance(value, dt.date) else None
+
+
+def pid(paper):
+    """A paper's ID: its arXiv ID, else its DOI, else its URL."""
+    return paper.get("arxiv") or paper.get("doi") or paper["url"]
 
 
 def load_group():
@@ -280,6 +290,83 @@ def citations(ids):
     return counts
 
 
+def doi_metadata(doi):
+    """Title, authors, date and abstract for a DOI, from doi.org (works for
+    DataCite DOIs such as Zenodo's and for Crossref DOIs of journal papers)."""
+    data = fetch("GET", DOI_RESOLVER + doi, headers={"Accept": "application/vnd.citationstyles.csl+json"})
+    parts = (data.get("issued") or data.get("published") or {}).get("date-parts", [[None]])[0]
+    date = "-".join(f"{n:02d}" for n in parts if n) if parts and parts[0] else ""
+    return {
+        "title": " ".join(str(data.get("title", "")).split()),
+        "abstract": " ".join(re.sub(r"<[^>]+>", " ", data.get("abstract", "")).split()),
+        "date": date if len(date) == 10 else "",
+        "authors": [" ".join(filter(None, (a.get("given"), a.get("family")))) or a.get("literal", "")
+                    for a in data.get("author", [])],
+        "source": data.get("publisher") or data.get("container-title") or "",
+        "url": data.get("URL") or DOI_RESOLVER + doi,
+    }
+
+
+def external_papers(entries, members, theme_fix):
+    """Papers from `external` in the overrides, looked up by DOI where one is
+    given. Fields written in the overrides win over the lookup; an entry with
+    only a URL must give title, authors, date and abstract itself."""
+    papers = []
+    for entry in entries or []:
+        entry = {"doi": entry} if isinstance(entry, str) else dict(entry)
+        if entry.get("doi"):
+            entry["doi"] = str(entry["doi"]).lower()
+        found = doi_metadata(entry["doi"]) if entry.get("doi") else {}
+        paper = {**found, **{k: v for k, v in entry.items() if v not in (None, "")}}
+        if isinstance(paper.get("date"), dt.date):
+            paper["date"] = paper["date"].isoformat()
+        missing = [f for f in ("title", "authors", "date", "abstract", "url") if not paper.get(f)]
+        if missing:
+            raise ValueError(f"external paper {entry}: no {', '.join(missing)}; add them in {OVERRIDES.name}")
+        paper.setdefault("category", "")
+        paper.setdefault("source", "")
+        enrich(paper, members, theme_fix)
+        papers.append(paper)
+    return papers
+
+
+def doi_citations(dois):
+    """Citation counts from INSPIRE for papers known only by DOI."""
+    counts = {}
+    for i in range(0, len(dois), 50):
+        chunk = dois[i:i + 50]
+        data = fetch("GET", INSPIRE_API, params={
+            "q": " or ".join(f'doi:"{d}"' for d in chunk), "size": 2 * len(chunk),
+            "fields": "dois,citation_count"})
+        for hit in data["hits"]["hits"]:
+            m = hit["metadata"]
+            for d in m.get("dois", []):
+                if d["value"].lower() in chunk:
+                    counts[d["value"].lower()] = m.get("citation_count") or 0
+        time.sleep(1)
+    return counts
+
+
+def refresh_citations(papers, default=None):
+    """Update each paper's citation count in place, keeping its previous count
+    (or `default`) when the sources are down or don't know it. Returns how
+    many were found and how many changed."""
+    arxiv = [p["arxiv"] for p in papers if p.get("arxiv")]
+    dois = [p["doi"] for p in papers if not p.get("arxiv") and p.get("doi")]
+    try:
+        counts = citations(arxiv) if arxiv else {}
+        counts.update(doi_citations(dois) if dois else {})
+    except requests.RequestException as e:
+        print(f"Citation lookup failed, keeping old counts: {e}")
+        counts = {}
+    changed = 0
+    for p in papers:
+        old = p.get("citations", default)
+        p["citations"] = counts.get(pid(p), old if old is not None else 0)
+        changed += p["citations"] != old
+    return len(counts), changed
+
+
 def is_group_paper(paper, members, start):
     """Return the group authors who make this a group paper, or [] if it isn't."""
     date = dt.date.fromisoformat(paper["date"])
@@ -312,7 +399,8 @@ def search_window(member, start):
 def enrich(paper, members, theme_fix):
     everyone = [find(members, a) for a in paper["authors"]]
     paper["group"] = [{"name": m["name"], "image": m["image"]} for m in everyone if m]
-    paper["theme"] = theme_fix.get(paper["arxiv"]) or classify(paper["title"], paper["abstract"])
+    paper["theme"] = (paper.get("theme") or theme_fix.get(pid(paper))
+                      or classify(paper["title"], paper["abstract"]))
 
 
 def recent_papers(members, start, days, known, include, theme_fix):
@@ -337,13 +425,6 @@ def recent_papers(members, start, days, known, include, theme_fix):
     found.update({p["arxiv"]: p for p in arxiv_ids(include - known)})
     for p in found.values():
         enrich(p, members, theme_fix)
-    try:
-        counts = citations(list(found))
-    except requests.RequestException as e:
-        print(f"Citation lookup failed, new papers start at 0: {e}")
-        counts = {}
-    for p in found.values():
-        p["citations"] = counts.get(p["arxiv"], 0)
         del p["categories"]
     return list(found.values()), failed
 
@@ -358,12 +439,9 @@ def main():
 
     if args.citations:
         current = json.loads(OUT.read_text())["papers"]
-        counts = citations([p["arxiv"] for p in current])
-        changed = sum(1 for p in current if counts.get(p["arxiv"], p["citations"]) != p["citations"])
-        for p in current:
-            p["citations"] = counts.get(p["arxiv"], p["citations"])
+        found, changed = refresh_citations(current)
         write_output(current, args, [])
-        print(f"Citation counts: {len(counts)} of {len(current)} found, {changed} changed")
+        print(f"Citation counts: {found} of {len(current)} found, {changed} changed")
         return
 
     members = load_group()
@@ -372,23 +450,20 @@ def main():
     overrides = overrides or {}
     include = {str(i) for i in overrides.get("include") or []}
     exclude = {str(i) for i in overrides.get("exclude") or []}
-    theme_fix = {str(k): v for k, v in (overrides.get("theme") or {}).items()}
+    theme_fix = {str(k).lower() if "/" in str(k) else str(k): v
+                 for k, v in (overrides.get("theme") or {}).items()}
+    external = overrides.get("external") or []
 
     failed = []
     if args.days:
-        current = [p for p in json.loads(OUT.read_text())["papers"] if p["arxiv"] not in exclude]
+        current = [p for p in json.loads(OUT.read_text())["papers"] if pid(p) not in exclude]
         for p in current:
-            p["theme"] = theme_fix.get(p["arxiv"], p["theme"])
-        known = {p["arxiv"] for p in current} | exclude
+            p["theme"] = theme_fix.get(pid(p), p["theme"])
+        known = {pid(p) for p in current} | exclude
         new, failed = recent_papers(members, start, args.days, known, include, theme_fix)
-        # Keep the old count if the citation sources are down or don't know the paper
-        try:
-            counts = citations([p["arxiv"] for p in current])
-        except requests.RequestException as e:
-            print(f"Citation refresh failed, keeping old counts: {e}")
-            counts = {}
-        for p in current:
-            p["citations"] = counts.get(p["arxiv"], p["citations"])
+        new += [p for p in external_papers(external, members, theme_fix) if pid(p) not in known]
+        # New papers start at 0; listed ones keep their count if the sources don't know them
+        refresh_citations(current + new, default=0)
         write_output(current + new, args, failed)
         return
 
@@ -414,10 +489,10 @@ def main():
         enrich(p, members, theme_fix)
         papers.append(p)
 
-    counts = citations([p["arxiv"] for p in papers])
     for p in papers:
-        p["citations"] = counts.get(p["arxiv"], 0)
         del p["categories"]
+    papers += [p for p in external_papers(external, members, theme_fix) if pid(p) not in exclude]
+    refresh_citations(papers, default=0)
     write_output(papers, args, failed)
 
 
@@ -426,13 +501,13 @@ def write_output(papers, args, failed):
 
     previous = set()
     if OUT.exists():
-        previous = {p["arxiv"] for p in json.loads(OUT.read_text())["papers"]}
+        previous = {pid(p) for p in json.loads(OUT.read_text())["papers"]}
     themes = [{"key": k, "label": l} for k, l in THEMES]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"themes": themes, "papers": papers}, indent=1, ensure_ascii=False))
 
-    added = [p for p in papers if p["arxiv"] not in previous]
-    removed = previous - {p["arxiv"] for p in papers}
+    added = [p for p in papers if pid(p) not in previous]
+    removed = previous - {pid(p) for p in papers}
     print(f"Wrote {len(papers)} group papers to {OUT.relative_to(ROOT)} "
           f"(+{len(added)} / -{len(removed)} since last run)")
     for t in themes:
@@ -446,13 +521,17 @@ def write_output(papers, args, failed):
         if added:
             lines += ["## Added", "", "Check each is really a group paper; add false matches to "
                       "`exclude` in `_data/paper_overrides.yml`.", ""]
-            lines += [f"- [{p['title']}](https://arxiv.org/abs/{p['arxiv']}) ({p['date']}), "
+            lines += [f"- [{p['title']}]({link(p)}) ({p['date']}), "
                       f"group authors: {', '.join(m['name'] for m in p['group'])}" for p in added]
         if removed:
-            lines += ["", "## Removed", ""] + [f"- arXiv:{a}" for a in sorted(removed)]
+            lines += ["", "## Removed", ""] + [f"- {a}" for a in sorted(removed)]
         if failed:
             lines += ["", "## Search failed, rerun to pick these up", ""] + [f"- {n}" for n in failed]
         Path(args.summary).write_text("\n".join(lines) + "\n")
+
+
+def link(paper):
+    return f"https://arxiv.org/abs/{paper['arxiv']}" if paper.get("arxiv") else paper["url"]
 
 
 if __name__ == "__main__":

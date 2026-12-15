@@ -23,6 +23,27 @@
  ],
  "papers": [
   {
+   "title": "Breaking the Mass-Sheet Degeneracy with Gaia Quasar Variability",
+   "abstract": "In quasar time-delay cosmography, the mass-sheet transformation with parameter λₘₛₜ scales image magnifications by λₘₛₜ⁻² while leaving a quasar’s variability rate η invariant. Here, we introduce a method that combines this scaling with the quasar variability–luminosity relation to constrain λₘₛₜ at the population level using Gaia DR3 and DR4 light curves. Across the TDCOSMO and STRIDES lens samples, the resulting values agree in the mean with stellar kinematics within 2.0σ. We conclude that reaching a 2% constraint on λₘₛₜ with future large samples is not limited by statistics, but by a systematic offset in lensed-image Gaia η relative to ground-based monitoring and additional lens-to-lens scatter.",
+   "date": "2026-12-14",
+   "authors": [
+    "Namu Kroupa"
+   ],
+   "source": "Zenodo",
+   "url": "https://zenodo.org/records/25215718",
+   "doi": "10.5281/zenodo.25215718",
+   "pdf": "https://zenodo.org/records/25215718/files/main.pdf?download=1",
+   "category": "",
+   "group": [
+    {
+     "name": "Namu Kroupa",
+     "image": "/assets/group/images/namu_kroupa.jpg"
+    }
+   ],
+   "theme": "cosmo",
+   "citations": 0
+  },
+  {
    "arxiv": "2610.30244",
    "title": "2Flow2SN: Dusty Supernova Cosmology with Photometric Redshifts and Contamination using Neural Simulation-Based Inference",
    "abstract": "Photometric Type Ia supernova (SN Ia) cosmology in the era of the Vera C. Rubin Observatory's Legacy Survey of Space and Time (LSST) demands statistical frameworks that simultaneously account for selection effects, photometric redshift uncertainties and non-Ia contamination at scale. We present FlowSN2, a modular statistical framework combining hierarchical Bayesian modelling and simulation-based inference (SBI), that reframes photometric SN cosmology from a regression task to a joint inference problem over light curve summaries and photometric redshifts. By employing neural likelihood estimation via normalising flows, FlowSN2 approximates the data distributions of selected objects in a form that can be reused across different cosmological models, achieving amortisation over the Hubble diagram. This amortisation enables inference across alternative cosmological parameterisations, such as $w_0w_a\\mathrm{CDM}$, away from the fiducial training cosmology. The framework integrates a standardisation model that disentangles intrinsic SN variations from extrinsic host-galaxy dust effects and adopts a principled Bayesian resampling approach to propagate SN classification uncertainty, without requiring an explicit contaminant likelihood. Across simulated tests spanning five cosmological parameter sets, our framework recovers true cosmological and population parameters, with posteriors in close agreement with both tractable analytical solutions and pure-Ia baselines. Conveniently, the framework enables Bayesian model comparison at negligible additional computational cost, providing a valuable tool for addressing debates surrounding SN standardisation and evolving dark energy. Capable of scaling to over a hundred thousand SNe without retraining, FlowSN2 offers an interpretable and statistically principled solution for cosmological inference with upcoming wide-field photometric surveys.",
@@ -109,7 +130,7 @@
     }
    ],
    "theme": "cosmo",
-   "citations": 1
+   "citations": 3
   },
   {
    "arxiv": "2610.08903",
@@ -188,7 +209,7 @@
     }
    ],
    "theme": "cosmo",
-   "citations": 3
+   "citations": 4
   },
   {
    "arxiv": "2609.29413",
@@ -342,7 +363,7 @@
     }
    ],
    "theme": "21cm",
-   "citations": 0
+   "citations": 1
   },
   {
    "arxiv": "2608.31161",
@@ -396,7 +417,7 @@
     }
    ],
    "theme": "astro",
-   "citations": 1
+   "citations": 3
   },
   {
    "arxiv": "2607.28725",
@@ -680,7 +701,7 @@
     }
    ],
    "theme": "astro",
-   "citations": 6
+   "citations": 12
   },
   {
    "arxiv": "2607.01864",
@@ -727,7 +748,7 @@
     }
    ],
    "theme": "21cm",
-   "citations": 3
+   "citations": 6
   },
   {
    "arxiv": "2607.00299",
@@ -794,7 +815,7 @@
     }
    ],
    "theme": "astro",
-   "citations": 0
+   "citations": 2
   },
   {
    "arxiv": "2606.30785",
@@ -989,7 +1010,7 @@
     }
    ],
    "theme": "21cm",
-   "citations": 4
+   "citations": 5
   },
   {
    "arxiv": "2606.21334",
@@ -1044,7 +1065,7 @@
     }
    ],
    "theme": "cosmo",
-   "citations": 3
+   "citations": 5
   },
   {
    "arxiv": "2606.16525",
@@ -1199,7 +1220,7 @@
     }
    ],
    "theme": "cosmo",
-   "citations": 2
+   "citations": 4
   },
   {
    "arxiv": "2606.10038",
@@ -1229,7 +1250,7 @@
     }
    ],
    "theme": "21cm",
-   "citations": 5
+   "citations": 8
   },
   {
    "arxiv": "2606.10027",
@@ -1256,7 +1277,7 @@
     }
    ],
    "theme": "21cm",
-   "citations": 1
+   "citations": 3
   },
   {
    "arxiv": "2606.01547",
@@ -1420,7 +1441,7 @@
     }
    ],
    "theme": "astro",
-   "citations": 8
+   "citations": 15
   },
   {
    "arxiv": "2604.17981",
@@ -1444,7 +1465,7 @@
     }
    ],
    "theme": "21cm",
-   "citations": 1
+   "citations": 2
   },
   {
    "arxiv": "2604.06318",
@@ -1646,7 +1667,7 @@
     "J. L. Tutt"
    ],
    "category": "astro-ph.IM",
-   "citations": 4,
+   "citations": 7,
    "theme": "methods",
    "group": [
     {
@@ -1798,7 +1819,7 @@
     }
    ],
    "theme": "21cm",
-   "citations": 6
+   "citations": 8
   },
   {
    "arxiv": "2603.11165",
@@ -1828,7 +1849,7 @@
     }
    ],
    "theme": "cosmo",
-   "citations": 5
+   "citations": 6
   },
   {
    "arxiv": "2603.05472",
@@ -1841,7 +1862,7 @@
     "Will Handley"
    ],
    "category": "astro-ph.CO",
-   "citations": 35,
+   "citations": 40,
    "theme": "cosmo",
    "group": [
     {
@@ -1878,7 +1899,7 @@
     }
    ],
    "theme": "cosmo",
-   "citations": 0
+   "citations": 2
   },
   {
    "arxiv": "2602.22307",
@@ -1890,7 +1911,7 @@
     "Will Handley"
    ],
    "category": "stat.ME",
-   "citations": 3,
+   "citations": 4,
    "theme": "cosmo",
    "group": [
     {
@@ -1932,7 +1953,7 @@
     "Will Handley"
    ],
    "category": "astro-ph.CO",
-   "citations": 3,
+   "citations": 4,
    "theme": "cosmo",
    "group": [
     {
@@ -1982,7 +2003,7 @@
     }
    ],
    "theme": "cosmo",
-   "citations": 10
+   "citations": 11
   },
   {
    "arxiv": "2601.23252",
@@ -1995,7 +2016,7 @@
     "Will Handley"
    ],
    "category": "stat.CO",
-   "citations": 9,
+   "citations": 11,
    "theme": "methods",
    "group": [
     {
@@ -2030,7 +2051,7 @@
     }
    ],
    "theme": "astro",
-   "citations": 4
+   "citations": 8
   },
   {
    "arxiv": "2601.17239",
@@ -2088,7 +2109,7 @@
     }
    ],
    "theme": "21cm",
-   "citations": 8
+   "citations": 10
   },
   {
    "arxiv": "2601.14235",
@@ -2230,7 +2251,7 @@
     }
    ],
    "theme": "21cm",
-   "citations": 4
+   "citations": 5
   },
   {
    "arxiv": "2512.25007",
@@ -2301,7 +2322,7 @@
     }
    ],
    "theme": "cosmo",
-   "citations": 9
+   "citations": 13
   },
   {
    "arxiv": "2512.16416",
@@ -2536,7 +2557,7 @@
     "Eloy de Lera Acedo"
    ],
    "category": "astro-ph.IM",
-   "citations": 1,
+   "citations": 2,
    "theme": "methods",
    "group": [
     {
@@ -2599,7 +2620,7 @@
     }
    ],
    "theme": "cosmo",
-   "citations": 9
+   "citations": 13
   },
   {
    "arxiv": "2512.05050",
@@ -2620,7 +2641,7 @@
     }
    ],
    "theme": "cosmo",
-   "citations": 1
+   "citations": 2
   },
   {
    "arxiv": "2512.03038",
@@ -3247,7 +3268,7 @@
     }
    ],
    "theme": "21cm",
-   "citations": 2
+   "citations": 3
   },
   {
    "arxiv": "2511.10631",
@@ -3260,7 +3281,7 @@
     "Will Handley"
    ],
    "category": "astro-ph.CO",
-   "citations": 33,
+   "citations": 37,
    "theme": "cosmo",
    "group": [
     {
@@ -3451,7 +3472,7 @@
     }
    ],
    "theme": "cosmo",
-   "citations": 231
+   "citations": 281
   },
   {
    "arxiv": "2511.05470",
@@ -3596,7 +3617,7 @@
     "Martin White"
    ],
    "category": "hep-ph",
-   "citations": 2,
+   "citations": 4,
    "theme": "other",
    "group": [
     {
@@ -3617,7 +3638,7 @@
     "Will Handley"
    ],
    "category": "astro-ph.IM",
-   "citations": 4,
+   "citations": 5,
    "theme": "astro",
    "group": [
     {
@@ -3676,7 +3697,7 @@
     "D. Yallup"
    ],
    "category": "astro-ph.CO",
-   "citations": 8,
+   "citations": 11,
    "theme": "cosmo",
    "group": [
     {
@@ -3714,7 +3735,7 @@
     "Will Handley"
    ],
    "category": "astro-ph.CO",
-   "citations": 6,
+   "citations": 7,
    "theme": "cosmo",
    "group": [
     {
@@ -3875,7 +3896,7 @@
     "Will Handley"
    ],
    "category": "gr-qc",
-   "citations": 10,
+   "citations": 11,
    "theme": "astro",
    "group": [
     {
@@ -4068,7 +4089,7 @@
     }
    ],
    "theme": "cosmo",
-   "citations": 8
+   "citations": 9
   },
   {
    "arxiv": "2508.03888",
@@ -4314,7 +4335,7 @@
     "Rennan Barkana"
    ],
    "category": "astro-ph.CO",
-   "citations": 18,
+   "citations": 20,
    "theme": "21cm",
    "group": [
     {
@@ -4402,7 +4423,7 @@
     "A. N. Lasenby"
    ],
    "category": "astro-ph.CO",
-   "citations": 76,
+   "citations": 81,
    "theme": "cosmo",
    "group": [
     {
@@ -4434,7 +4455,7 @@
     "W. J. Handley"
    ],
    "category": "astro-ph.CO",
-   "citations": 5,
+   "citations": 8,
    "theme": "methods",
    "group": [
     {
@@ -4666,7 +4687,7 @@
     }
    ],
    "theme": "21cm",
-   "citations": 20
+   "citations": 22
   },
   {
    "arxiv": "2503.08658",
@@ -4680,7 +4701,7 @@
     "A. N. Lasenby"
    ],
    "category": "astro-ph.CO",
-   "citations": 45,
+   "citations": 48,
    "theme": "cosmo",
    "group": [
     {
@@ -4718,7 +4739,7 @@
     "R. Barkana"
    ],
    "category": "astro-ph.CO",
-   "citations": 17,
+   "citations": 19,
    "theme": "21cm",
    "group": [
     {
@@ -4762,7 +4783,7 @@
     }
    ],
    "theme": "cosmo",
-   "citations": 5
+   "citations": 7
   },
   {
    "arxiv": "2501.03921",
@@ -4833,7 +4854,7 @@
     "Eloy de Lera Acedo"
    ],
    "category": "astro-ph.IM",
-   "citations": 10,
+   "citations": 11,
    "theme": "21cm",
    "group": [
     {
@@ -4873,7 +4894,7 @@
     "Will Handley"
    ],
    "category": "astro-ph.IM",
-   "citations": 12,
+   "citations": 15,
    "theme": "astro",
    "group": [
     {
@@ -5035,7 +5056,7 @@
     "Aaron C. Vincent"
    ],
    "category": "hep-ph",
-   "citations": 61,
+   "citations": 64,
    "theme": "other",
    "group": [
     {
@@ -5080,7 +5101,7 @@
     "Will Handley"
    ],
    "category": "astro-ph.CO",
-   "citations": 20,
+   "citations": 21,
    "theme": "21cm",
    "group": [
     {
@@ -5127,7 +5148,7 @@
     }
    ],
    "theme": "21cm",
-   "citations": 13
+   "citations": 14
   },
   {
    "arxiv": "2312.11907",
@@ -5167,7 +5188,7 @@
     "R. Barkana"
    ],
    "category": "astro-ph.CO",
-   "citations": 17,
+   "citations": 18,
    "theme": "21cm",
    "group": [
     {
@@ -5229,7 +5250,7 @@
     }
    ],
    "theme": "21cm",
-   "citations": 35
+   "citations": 38
   },
   {
    "arxiv": "2312.03911",
@@ -5265,7 +5286,7 @@
     "Will Handley"
    ],
    "category": "astro-ph.CO",
-   "citations": 21,
+   "citations": 22,
    "theme": "cosmo",
    "group": [
     {
@@ -5332,7 +5353,7 @@
     }
    ],
    "theme": "21cm",
-   "citations": 13
+   "citations": 15
   },
   {
    "arxiv": "2311.04153",
@@ -5456,7 +5477,7 @@
     "W. J. Handley"
    ],
    "category": "astro-ph.IM",
-   "citations": 8,
+   "citations": 9,
    "theme": "methods",
    "group": [
     {
@@ -5605,7 +5626,7 @@
     "R. Barkana"
    ],
    "category": "astro-ph.CO",
-   "citations": 33,
+   "citations": 35,
    "theme": "21cm",
    "group": [
     {
@@ -5642,7 +5663,7 @@
     "Rennan Barkana"
    ],
    "category": "astro-ph.CO",
-   "citations": 36,
+   "citations": 37,
    "theme": "21cm",
    "group": [
     {
@@ -5676,7 +5697,7 @@
     "Léon V. E. Koopmans"
    ],
    "category": "astro-ph.CO",
-   "citations": 17,
+   "citations": 19,
    "theme": "21cm",
    "group": [
     {
@@ -5699,7 +5720,7 @@
     "William James Handley"
    ],
    "category": "physics.comp-ph",
-   "citations": 4,
+   "citations": 5,
    "theme": "methods",
    "group": [
     {
@@ -5727,7 +5748,7 @@
     "R. Barkana"
    ],
    "category": "astro-ph.CO",
-   "citations": 61,
+   "citations": 63,
    "theme": "21cm",
    "group": [
     {
@@ -5833,7 +5854,7 @@
     "Eloy De Lera Acedo"
    ],
    "category": "astro-ph.CO",
-   "citations": 21,
+   "citations": 22,
    "theme": "21cm",
    "group": [
     {
@@ -5915,7 +5936,7 @@
     "K. Zarb-Adami"
    ],
    "category": "astro-ph.CO",
-   "citations": 140,
+   "citations": 146,
    "theme": "21cm",
    "group": [
     {
@@ -5971,7 +5992,7 @@
     "Will Handley"
    ],
    "category": "astro-ph.CO",
-   "citations": 30,
+   "citations": 32,
    "theme": "21cm",
    "group": [
     {
@@ -6071,7 +6092,7 @@
     }
    ],
    "theme": "methods",
-   "citations": 35
+   "citations": 37
   },
   {
    "arxiv": "2205.15570",
@@ -6131,7 +6152,7 @@
     }
    ],
    "theme": "methods",
-   "citations": 135
+   "citations": 139
   },
   {
    "arxiv": "2205.13549",
@@ -6152,7 +6173,7 @@
     "Patrick Stöcker"
    ],
    "category": "astro-ph.CO",
-   "citations": 81,
+   "citations": 85,
    "theme": "other",
    "group": [
     {
@@ -6244,7 +6265,7 @@
     "Anthony N. Lasenby"
    ],
    "category": "astro-ph.CO",
-   "citations": 21,
+   "citations": 22,
    "theme": "cosmo",
    "group": [
     {
@@ -6325,7 +6346,7 @@
     }
    ],
    "theme": "21cm",
-   "citations": 19
+   "citations": 20
   },
   {
    "arxiv": "2204.04491",
@@ -6366,7 +6387,7 @@
     "W. Handley"
    ],
    "category": "astro-ph.CO",
-   "citations": 13,
+   "citations": 14,
    "theme": "21cm",
    "group": [
     {
@@ -6400,7 +6421,7 @@
     "R. Barkana"
    ],
    "category": "astro-ph.CO",
-   "citations": 59,
+   "citations": 60,
    "theme": "21cm",
    "group": [
     {
@@ -6574,7 +6595,7 @@
     }
    ],
    "theme": "other",
-   "citations": 53
+   "citations": 54
   },
   {
    "arxiv": "2105.13923",
@@ -6609,7 +6630,7 @@
     "K. Javid"
    ],
    "category": "astro-ph.CO",
-   "citations": 65,
+   "citations": 68,
    "theme": "21cm",
    "group": [
     {
@@ -6745,7 +6766,7 @@
     "Anthony N. Lasenby"
    ],
    "category": "astro-ph.CO",
-   "citations": 60,
+   "citations": 62,
    "theme": "cosmo",
    "group": [
     {
@@ -6990,7 +7011,7 @@
     "Will Handley"
    ],
    "category": "astro-ph.IM",
-   "citations": 53,
+   "citations": 56,
    "theme": "21cm",
    "group": [
     {
@@ -7046,7 +7067,7 @@
     "Will Handley"
    ],
    "category": "astro-ph.IM",
-   "citations": 75,
+   "citations": 76,
    "theme": "21cm",
    "group": [
     {
@@ -7074,7 +7095,7 @@
     "Will Handley"
    ],
    "category": "astro-ph.CO",
-   "citations": 26,
+   "citations": 27,
    "theme": "cosmo",
    "group": [
     {
@@ -7114,7 +7135,7 @@
     "Martin White"
    ],
    "category": "astro-ph.CO",
-   "citations": 54,
+   "citations": 56,
    "theme": "other",
    "group": [
     {
@@ -7170,7 +7191,7 @@
     "D. C. Price"
    ],
    "category": "astro-ph.CO",
-   "citations": 60,
+   "citations": 61,
    "theme": "21cm",
    "group": [
     {
@@ -7444,7 +7465,7 @@
     "Ofer Lahav"
    ],
    "category": "astro-ph.CO",
-   "citations": 43,
+   "citations": 44,
    "theme": "cosmo",
    "group": [
     {
@@ -7480,7 +7501,7 @@
     "Will Handley"
    ],
    "category": "astro-ph.CO",
-   "citations": 426,
+   "citations": 428,
    "theme": "cosmo",
    "group": [
     {
@@ -7501,7 +7522,7 @@
     "Michael P. Hobson"
    ],
    "category": "astro-ph.CO",
-   "citations": 53,
+   "citations": 54,
    "theme": "cosmo",
    "group": [
     {
@@ -7568,7 +7589,7 @@
     "Will Handley"
    ],
    "category": "astro-ph.CO",
-   "citations": 79,
+   "citations": 80,
    "theme": "cosmo",
    "group": [
     {
@@ -7637,7 +7658,7 @@
     "Will Handley"
    ],
    "category": "astro-ph.IM",
-   "citations": 120,
+   "citations": 121,
    "theme": "methods",
    "group": [
     {
@@ -7656,7 +7677,7 @@
     "Pablo Lemos"
    ],
    "category": "astro-ph.CO",
-   "citations": 99,
+   "citations": 103,
    "theme": "cosmo",
    "group": [
     {
@@ -7899,7 +7920,7 @@
     }
    ],
    "theme": "other",
-   "citations": 90
+   "citations": 93
   },
   {
    "arxiv": "1902.04029",
@@ -7911,7 +7932,7 @@
     "Pablo Lemos"
    ],
    "category": "astro-ph.CO",
-   "citations": 148,
+   "citations": 151,
    "theme": "cosmo",
    "group": [
     {
@@ -8316,7 +8337,7 @@
     "Anthony Lasenby"
    ],
    "category": "stat.CO",
-   "citations": 46,
+   "citations": 49,
    "theme": "methods",
    "group": [
     {
@@ -8353,7 +8374,7 @@
     "Anthony N. Lasenby"
    ],
    "category": "gr-qc",
-   "citations": 33,
+   "citations": 37,
    "theme": "astro",
    "group": [
     {
@@ -8407,7 +8428,7 @@
     "Anthony Lasenby"
    ],
    "category": "stat.CO",
-   "citations": 200,
+   "citations": 208,
    "theme": "methods",
    "group": [
     {
@@ -8506,7 +8527,7 @@
     }
    ],
    "theme": "cosmo",
-   "citations": 560
+   "citations": 564
   },
   {
    "arxiv": "1612.02288",
@@ -8649,7 +8670,7 @@
     "Anthony N. Lasenby"
    ],
    "category": "astro-ph.CO",
-   "citations": 90,
+   "citations": 91,
    "theme": "cosmo",
    "group": [
     {
@@ -8677,7 +8698,7 @@
     "A. N. Lasenby"
    ],
    "category": "astro-ph.IM",
-   "citations": 416,
+   "citations": 430,
    "theme": "methods",
    "group": [
     {
@@ -8705,7 +8726,7 @@
     "A. N. Lasenby"
    ],
    "category": "astro-ph.CO",
-   "citations": 524,
+   "citations": 538,
    "theme": "methods",
    "group": [
     {
